@@ -60,7 +60,7 @@ export function LineChart({
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
       aria-label={ariaLabel}
-      className="block h-auto w-full overflow-visible text-[10px]"
+      className="block h-auto w-full overflow-visible text-micro"
     >
       {band && (
         <rect

@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "declaring-cva-variants": {
+      "commit": "e05ee13258acf3c0da6b5bc40d355d736434238f",
+      "computedHash": "3369b656dfea23c2227a565b9acf695748714cb6caad2e938dd2e43eec8b09e5",
+      "skillPath": "skills/declaring-cva-variants/SKILL.md",
+      "source": "byearlybird/skills",
+      "sourceType": "github"
+    },
+    "styling-with-tailwind": {
+      "commit": "e05ee13258acf3c0da6b5bc40d355d736434238f",
+      "computedHash": "ee1c57220b811ba6d2402975cee764c46470c05eca1d8c9385375015e33b1e96",
+      "skillPath": "skills/styling-with-tailwind/SKILL.md",
+      "source": "byearlybird/skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "writing-commits": {
+      "commit": "e05ee13258acf3c0da6b5bc40d355d736434238f",
+      "computedHash": "f1e9acd35476f1539e578fe3d02478b5c03d1213fad952ac388e02ca03924737",
+      "skillPath": "skills/writing-commits/SKILL.md",
+      "source": "byearlybird/skills",
+      "sourceType": "github"
+    },
+    "writing-typescript": {
+      "commit": "e05ee13258acf3c0da6b5bc40d355d736434238f",
+      "computedHash": "a259c606d82a8c42ea874e19ec7f7847f107bd015b76ef7cc90d953e2510de8a",
+      "skillPath": "skills/writing-typescript/SKILL.md",
+      "source": "byearlybird/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

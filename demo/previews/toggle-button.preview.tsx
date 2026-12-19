@@ -1,0 +1,34 @@
+import { PushPinIcon, StarIcon, SpeakerXIcon } from "@phosphor-icons/react";
+import { ToggleButton } from "@byearlybird/ui";
+
+export function Intents() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <ToggleButton aria-label="Mute" defaultPressed>
+        <SpeakerXIcon />
+      </ToggleButton>
+      <ToggleButton aria-label="Pin" defaultPressed intent="primary">
+        <PushPinIcon />
+      </ToggleButton>
+      <ToggleButton aria-label="Favourite" defaultPressed intent="accent">
+        <StarIcon />
+      </ToggleButton>
+    </div>
+  );
+}
+
+export function States() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <ToggleButton aria-label="Favourite" intent="accent">
+        <StarIcon />
+      </ToggleButton>
+      <ToggleButton aria-label="Favourite" defaultPressed intent="accent">
+        <StarIcon />
+      </ToggleButton>
+      <ToggleButton aria-label="Favourite" disabled intent="accent">
+        <StarIcon />
+      </ToggleButton>
+    </div>
+  );
+}

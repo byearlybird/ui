@@ -42,8 +42,10 @@ the page.
 The theme follows the system: dark by default, and a light palette when the
 system prefers light. There is no in-app switch.
 
-Each app has its own hue, set by `data-app` on `<html>`: Notebook keeps the
-default yellow (tangerine in light mode, where a yellow can't be read) and
-`plates` is a soft green. The
-hue replaces only the accent tokens; the neutrals are plain greys in every app.
+The theme's accent is a yellow (tangerine in light mode, where a yellow can't be
+read). An app with a hue of its own overrides the accent tokens on `:root` in its
+own CSS, after importing the theme, with a light-mode value in a
+`prefers-color-scheme: light` block. Set `--color-accent-fill` there too: in light
+mode accent text has to be dark, so the fill needs a brighter tone. The
+neutrals are plain greys in every app.
 A component never needs to know which app it is in.

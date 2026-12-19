@@ -1,3 +1,0 @@
-/* Karla, the face `--font-sans` names first. Imported apart from the theme, so an app
-   with its own font does not ship Karla's files. */
-@import "@fontsource-variable/karla";

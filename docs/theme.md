@@ -28,8 +28,8 @@ The type scale (`text-display`, `text-title`, `text-heading`, `text-subhead`,
 its own line-height, letter-spacing, and weight, so it needs no companion
 utilities.
 Karla, set on the root as `font-sans`, for all text. The theme names it but
-does not load it: import `@byearlybird/ui/fonts.css` for Karla, or set your
-own `--font-sans` and leave it out. A screen's large title
+does not load it: the app loads Karla itself (for example with
+`@fontsource-variable/karla`), or sets its own `--font-sans`. A screen's large title
 (`page-title`, the title scale in `font-title`) and the welcome wordmark use
 `--font-title`, Karla unless an app sets its own in its `@theme`, as Plates
 does with Fraunces. Four radii:

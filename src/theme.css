@@ -61,7 +61,7 @@
     0 2px 6px -2px var(--color-lift-shade),
     0 22px 44px -12px var(--color-lift-shade);
 
-  /* Karla only once an app loads it, from `@byearlybird/ui/fonts.css`; the system face until then. */
+  /* Named, not loaded: an app loads the face itself, or the system face stands in. */
   --font-sans: "Karla Variable", ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-sans);
 

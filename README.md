@@ -5,14 +5,14 @@ every app starts from, and the React primitives built on top of them.
 
 ```css
 /* the app's index.css */
-@import "@byearlybird/ui/fonts.css";
 @import "@byearlybird/ui/theme.css";
 ```
 
 The theme brings in Tailwind and points Tailwind at the library's classes.
 It is source for the app's own Tailwind build, not precompiled CSS.
-`fonts.css` loads Karla; an app with its own font leaves it out and sets
-`--font-sans` (see [Theme](docs/theme.md#overriding-tokens)).
+The theme names Karla but does not load it: the app loads its font, and sets
+`--font-sans` if it uses another (see
+[Theme](docs/theme.md#overriding-tokens)).
 
 ## Development
 

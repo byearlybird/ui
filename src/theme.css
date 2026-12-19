@@ -53,26 +53,9 @@
   --color-success-border: light-dark(#bde2c6, #266432);
 
   --color-on-fill: light-dark(#faf9f5, #0b0a09);
-  --color-focus-ring: var(--color-accent);
   --color-fill-disabled: light-dark(#f1efea, #181715);
 
-  /* Content sits on paper (`bg`), headers included; anything the content passes under or that
-     floats over it is vellum. Only what sits above the page casts a shadow. */
-  --color-vellum: light-dark(
-    color-mix(in oklab, var(--color-bg) 78%, transparent),
-    color-mix(in oklab, var(--color-surface-hover) 72%, transparent)
-  );
   --color-vellum-edge: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
-  /* Vellum's tone where a scrim already hides the page (sheets, dialogs), made
-     opaque so a sticky row inside can match the panel exactly. */
-  --color-vellum-opaque: light-dark(
-    var(--color-bg),
-    color-mix(in oklab, var(--color-surface-hover) 72%, var(--color-bg))
-  );
-  /* Vellum laid flush on the paper, for a sticky bar the content scrolls
-     under: the paper's own tone, so it reads as the page until something
-     passes beneath it. */
-  --color-vellum-flush: color-mix(in oklab, var(--color-bg) 85%, transparent);
   --color-lift-shade: light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.6));
   --shadow-float: 0 10px 30px -12px var(--color-lift-shade);
   --shadow-lifted:
@@ -142,6 +125,33 @@
       stroke-dashoffset: -100;
     }
   }
+}
+
+/* Tokens made from other tokens. Inline, so a utility carries the formula
+   itself and resolves it where it is used: an app that overrides `accent`
+   or `bg` on a wrapper changes these inside it too. An app overrides one of
+   these in its own `@theme`, not by setting the variable. */
+@theme inline {
+  --color-focus-ring: var(--color-accent);
+
+  /* Content sits on paper (`bg`), headers included; anything the content passes under or that
+     floats over it is vellum. Only what sits above the page casts a shadow. */
+  --color-vellum: light-dark(
+    color-mix(in oklab, var(--color-bg) 78%, transparent),
+    color-mix(in oklab, var(--color-surface-hover) 72%, transparent)
+  );
+
+  /* Vellum's tone where a scrim already hides the page (sheets, dialogs), made
+     opaque so a sticky row inside can match the panel exactly. */
+  --color-vellum-opaque: light-dark(
+    var(--color-bg),
+    color-mix(in oklab, var(--color-surface-hover) 72%, var(--color-bg))
+  );
+
+  /* Vellum laid flush on the paper, for a sticky bar the content scrolls
+     under: the paper's own tone, so it reads as the page until something
+     passes beneath it. */
+  --color-vellum-flush: color-mix(in oklab, var(--color-bg) 85%, transparent);
 }
 
 @layer base {
@@ -214,30 +224,29 @@
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --color-vellum: var(--color-surface);
-    --color-vellum-flush: var(--color-bg);
-  }
-}
-
+/* The tone is set on the element, not read from `:root`, so it follows a wrapper that overrides
+   `bg` or `surface-hover`. `vellum-until-end` reads it in its keyframes too. */
 @utility vellum {
-  background-color: var(--color-vellum);
+  --vellum-tone: --theme(--color-vellum inline);
+  background-color: var(--vellum-tone);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 
   @media (prefers-reduced-transparency: reduce) {
+    --vellum-tone: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 
 @utility vellum-flush {
-  background-color: var(--color-vellum-flush);
+  --vellum-tone: --theme(--color-vellum-flush inline);
+  background-color: var(--vellum-tone);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 
   @media (prefers-reduced-transparency: reduce) {
+    --vellum-tone: var(--color-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -277,7 +286,7 @@
 @keyframes vellum-out {
   from {
     border-top-color: var(--color-vellum-edge);
-    background-color: var(--color-vellum);
+    background-color: var(--vellum-tone);
   }
 }
 

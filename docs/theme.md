@@ -74,6 +74,23 @@ both modes with `light-dark()`, or one value for both:
 `accent-fill` has its own light value, so an app that changes the accent sets
 it too.
 
+A token can also be overridden on one part of the page, by setting the variable
+on a wrapper:
+
+```css
+.promo {
+  --color-accent: light-dark(#2f7a5c, #7fd1a8);
+  --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
+}
+```
+
+`focus-ring` and the `vellum` tones are made from other tokens, and work out
+their value on the element that uses them, so they follow a wrapper's `accent`,
+`bg` or `surface-hover` without being set again. They are formulas rather than
+variables: override one in `@theme`, not by setting `--color-focus-ring`. For
+the same reason, the `vellum` and `vellum-flush` utilities turn solid under
+reduced transparency but `bg-vellum` does not, so use the utilities.
+
 Each app has its own hue, set by `data-app` on `<html>`: Notebook keeps the
 default yellow (tangerine in light mode, where a yellow can't be read) and
 `plates` is a soft green. The

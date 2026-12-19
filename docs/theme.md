@@ -27,13 +27,16 @@ The type scale (`text-display`, `text-title`, `text-heading`, `text-subhead`,
 `text-body`, `text-label`, `text-control`, `text-caption`, `text-micro`) carries
 its own line-height, letter-spacing, and weight, so it needs no companion
 utilities.
-Karla, set on the root as `font-sans`, for all text. A screen's large title
+Karla, set on the root as `font-sans`, for all text. The theme names it but
+does not load it: import `@byearlybird/ui/fonts.css` for Karla, or set your
+own `--font-sans` and leave it out. A screen's large title
 (`page-title`, the title scale in `font-title`) and the welcome wordmark use
 `--font-title`, Karla unless an app sets its own in its `@theme`, as Plates
-does with Fraunces. Three radii:
+does with Fraunces. Four radii:
 `rounded-content` for surfaces such as cards, sheets and menus, `rounded-detail`
-for small things inside them such as checkboxes and highlighted rows, and
-`rounded-control` for buttons and fields.
+for small things inside them such as checkboxes and highlighted rows,
+`rounded-control` for buttons and fields, and `rounded-field` for a control too
+tall to be a pill, such as a textarea or the search palette.
 
 The layers follow stationery, and `theme.css` says why by the tokens. Use the
 `vellum` and `vellum-flush` utilities for the material (tint and blur

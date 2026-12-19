@@ -20,6 +20,7 @@
   "scripts": {
     "dev": "bun --hot demo/server.ts",
     "build": "bun build.ts",
+    "prepare": "git config core.hooksPath .githooks",
     "prepack": "bun run build",
     "typecheck": "bun check"
   },

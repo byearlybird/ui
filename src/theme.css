@@ -1,8 +1,8 @@
 @import "@fontsource-variable/karla";
 @import "tailwindcss";
 
-/* Tailwind skips node_modules, so without this an app's build silently drops the classes used
-   only by the components. Relative to this file: `src` here, `dist` once published. */
+/* The components' classes, found wherever the package is installed: the path is
+   relative to this file, so an app that imports the theme needs no path of its own. */
 @source "./";
 
 @custom-variant aria-current (&[aria-current="page"]);
@@ -53,7 +53,7 @@
     transparent
   );
   --color-vellum-edge: rgb(255 255 255 / 0.1);
-  /* Vellum's tone where a scrim already hides the page (drawers, sheets), made
+  /* Vellum's tone where a scrim already hides the page (sheets, dialogs), made
      opaque so a sticky row inside can match the panel exactly. */
   --color-vellum-opaque: color-mix(
     in oklab,
@@ -107,7 +107,7 @@
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   /* iOS's sheet curve */
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Surfaces (cards, menus) take `content`; what sits inside one (checkboxes,
      calendar days, a highlighted row or menu item) takes `detail`, since a
@@ -369,15 +369,15 @@
 
 /* Rewritten at every frame while a sheet resizes, and read only by its scroller: inherited, each
    write would restyle everything in the sheet. */
-@property --drawer-sheet-height {
+@property --sheet-height {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
-@keyframes drawer-slide-up {
+@keyframes sheet-slide-up {
   from {
-    translate: 0 var(--drawer-sheet-height);
+    translate: 0 var(--sheet-height);
   }
 }
 

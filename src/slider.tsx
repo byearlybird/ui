@@ -1,83 +1,141 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { cx } from "class-variance-authority";
+import { createContext, use, useMemo } from "react";
+import type { ReactNode } from "react";
+
+interface SliderScale {
+  min: number;
+  max: number;
+  step: number;
+}
+
+const SliderContext = createContext<SliderScale | null>(null);
+
+function useSliderScale(): SliderScale {
+  const scale = use(SliderContext);
+  if (!scale)
+    throw new Error(
+      "SliderBand and SliderScale must be rendered inside a Slider",
+    );
+  return scale;
+}
+
+// The thumb's centre travels the whole control (`thumbAlignment` center), so a value sits at the
+// same percentage on the track, the band and the scale.
+function percentOf({ min, max }: SliderScale, value: number): number {
+  return ((value - min) / (max - min)) * 100;
+}
 
 export interface SliderProps extends Omit<
   BaseSlider.Root.Props<number>,
-  "className" | "min" | "max" | "step"
+  "className" | "children" | "min" | "max" | "step"
 > {
   min: number;
   max: number;
-  target?: readonly [number, number];
+  /** 1 unless given. */
+  step?: number;
   "aria-label"?: string;
   "aria-labelledby"?: string;
   getAriaValueText?: (value: number) => string;
   className?: string;
+  /** Marks along the track, such as a `SliderBand` and a `SliderScale`, drawn under the thumb. */
+  children?: ReactNode;
 }
 
 export function Slider({
   min,
   max,
-  target,
+  step = 1,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   getAriaValueText,
   className,
+  children,
   ...props
 }: SliderProps) {
-  const steps = Array.from(
-    { length: max - min + 1 },
-    (_, index) => min + index,
-  );
-  // The thumb's centre travels the whole control (`thumbAlignment` center), so a
-  // step sits at the same percentage on the track, the band and the numbers.
-  const percent = (value: number) => ((value - min) / (max - min)) * 100;
+  const scale = useMemo(() => ({ min, max, step }), [min, max, step]);
 
   return (
-    <BaseSlider.Root
-      {...props}
-      min={min}
-      max={max}
-      step={1}
-      className={cx("flex flex-col gap-1 px-3", className)}
-    >
-      <BaseSlider.Control className="relative flex h-9 touch-none items-center select-none">
-        {target && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-2.5 rounded-detail bg-accent-border"
-            style={{
-              left: `calc(${percent(target[0])}% - 0.75rem)`,
-              width: `calc(${percent(target[1]) - percent(target[0])}% + 1.5rem)`,
-            }}
-          />
-        )}
-        <BaseSlider.Track className="relative h-1 w-full rounded-control bg-border-strong">
-          <BaseSlider.Thumb
-            aria-label={ariaLabel}
-            aria-labelledby={ariaLabelledBy}
-            getAriaValueText={
-              getAriaValueText
-                ? (_formatted, value) => getAriaValueText(value)
-                : undefined
-            }
-            className="size-6 rounded-control border-3 border-surface bg-action shadow-float outline-none transition-[scale] duration-150 ease-spring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-dragging:scale-110 motion-reduce:transition-none"
-          />
-        </BaseSlider.Track>
-      </BaseSlider.Control>
-      <div
-        aria-hidden="true"
-        className="relative h-4 text-micro text-text-muted tabular-nums"
+    <SliderContext value={scale}>
+      <BaseSlider.Root
+        {...props}
+        min={min}
+        max={max}
+        step={step}
+        // Room under the control for a `SliderScale`, which hangs below it.
+        className={cx("px-3 has-[[data-slot=slider-scale]]:pb-5", className)}
       >
-        {steps.map((step) => (
-          <span
-            key={step}
-            className="absolute -translate-x-1/2"
-            style={{ left: `${percent(step)}%` }}
-          >
-            {step}
-          </span>
-        ))}
-      </div>
-    </BaseSlider.Root>
+        <BaseSlider.Control className="relative flex h-9 touch-none items-center select-none">
+          {children}
+          <BaseSlider.Track className="relative h-1 w-full rounded-control bg-border-strong">
+            <BaseSlider.Thumb
+              aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledBy}
+              getAriaValueText={
+                getAriaValueText
+                  ? (_formatted, value) => getAriaValueText(value)
+                  : undefined
+              }
+              className="size-6 rounded-control border-3 border-surface bg-action shadow-float outline-none transition-[scale] duration-150 ease-spring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-dragging:scale-110 motion-reduce:transition-none"
+            />
+          </BaseSlider.Track>
+        </BaseSlider.Control>
+      </BaseSlider.Root>
+    </SliderContext>
+  );
+}
+
+export interface SliderBandProps {
+  from: number;
+  to: number;
+}
+
+/** Shades the stretch of the track from one value to another, such as a target range. */
+export function SliderBand({ from, to }: SliderBandProps) {
+  const scale = useSliderScale();
+  const start = percentOf(scale, from);
+  const end = percentOf(scale, to);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-y-2.5 rounded-detail bg-accent-border"
+      // Widened by the thumb's width, so a thumb at either end sits inside the band.
+      style={{
+        left: `calc(${start}% - 0.75rem)`,
+        width: `calc(${end - start}% + 1.5rem)`,
+      }}
+    />
+  );
+}
+
+/**
+ * Numbers every step under the track, for a short scale of whole steps. The numbers sit inside the
+ * control, so pressing one moves the thumb there.
+ */
+export function SliderScale() {
+  const scale = useSliderScale();
+  const stepCount = Math.round((scale.max - scale.min) / scale.step);
+  const steps = Array.from(
+    { length: stepCount + 1 },
+    (_, index) => scale.min + index * scale.step,
+  );
+
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="slider-scale"
+      className="absolute inset-x-0 top-full mt-1 h-4 text-micro text-text-muted tabular-nums"
+    >
+      {steps.map((step) => (
+        <span
+          key={step}
+          className="absolute -translate-x-1/2"
+          style={{ left: `${percentOf(scale, step)}%` }}
+        >
+          {step}
+        </span>
+      ))}
+    </span>
   );
 }

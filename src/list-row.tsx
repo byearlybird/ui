@@ -1,7 +1,7 @@
 import { useRender } from "@base-ui/react/use-render";
 import { cva, cx } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef } from "react";
 
 const listRowVariants = cva(
   "-mx-2 flex items-center gap-4 rounded-detail px-2 transition-colors duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none",
@@ -18,13 +18,9 @@ const listRowVariants = cva(
 
 export interface ListRowProps
   extends
-    Omit<useRender.ComponentProps<"a">, "className" | "children" | "title">,
+    Omit<useRender.ComponentProps<"a">, "className">,
     VariantProps<typeof listRowVariants> {
-  title: ReactNode;
-  meta?: ReactNode;
-  detail?: ReactNode;
-  detailLines?: 1 | 2;
-  leading?: ReactNode;
+  className?: string;
 }
 
 /**
@@ -32,12 +28,8 @@ export interface ListRowProps
  * still show.
  */
 export function ListRow({
-  title,
-  meta,
-  detail,
-  detailLines = 1,
-  leading,
   ground,
+  className,
   ref,
   render,
   ...props
@@ -46,32 +38,93 @@ export function ListRow({
     defaultTagName: "a",
     ref,
     render,
-    props: {
-      ...props,
-      className: listRowVariants({ ground }),
-      children: (
-        <>
-          {leading !== undefined && <span className="shrink-0">{leading}</span>}
-          <span className="flex min-w-0 flex-1 flex-col gap-1 border-b border-border py-3">
-            <span className="line-clamp-2 text-body font-medium text-text">
-              {title}
-            </span>
-            {meta !== undefined && (
-              <span className="min-w-0 text-label text-text">{meta}</span>
-            )}
-            {detail !== undefined && (
-              <span
-                className={cx(
-                  "text-text-muted",
-                  detailLines === 1 ? "truncate" : "line-clamp-2",
-                )}
-              >
-                {detail}
-              </span>
-            )}
-          </span>
-        </>
-      ),
-    },
+    props: { ...props, className: listRowVariants({ ground, className }) },
   });
+}
+
+export interface ListRowLeadingProps extends Omit<
+  ComponentPropsWithRef<"span">,
+  "className"
+> {
+  className?: string;
+}
+
+export function ListRowLeading({ className, ...props }: ListRowLeadingProps) {
+  return <span {...props} className={cx("shrink-0", className)} />;
+}
+
+export interface ListRowContentProps extends Omit<
+  ComponentPropsWithRef<"span">,
+  "className"
+> {
+  className?: string;
+}
+
+/** Holds the row's text and draws the line under it, which starts after a `ListRowLeading`. */
+export function ListRowContent({ className, ...props }: ListRowContentProps) {
+  return (
+    <span
+      {...props}
+      className={cx(
+        "flex min-w-0 flex-1 flex-col gap-1 border-b border-border py-3",
+        className,
+      )}
+    />
+  );
+}
+
+export interface ListRowTitleProps extends Omit<
+  ComponentPropsWithRef<"span">,
+  "className"
+> {
+  className?: string;
+}
+
+export function ListRowTitle({ className, ...props }: ListRowTitleProps) {
+  return (
+    <span
+      {...props}
+      className={cx("line-clamp-2 text-body font-medium text-text", className)}
+    />
+  );
+}
+
+export interface ListRowMetaProps extends Omit<
+  ComponentPropsWithRef<"span">,
+  "className"
+> {
+  className?: string;
+}
+
+export function ListRowMeta({ className, ...props }: ListRowMetaProps) {
+  return (
+    <span
+      {...props}
+      className={cx("min-w-0 text-label text-text", className)}
+    />
+  );
+}
+
+const listRowDetailVariants = cva("text-text-muted", {
+  variants: {
+    lines: { 1: "truncate", 2: "line-clamp-2" },
+  },
+  defaultVariants: { lines: 1 },
+});
+
+export interface ListRowDetailProps
+  extends
+    Omit<ComponentPropsWithRef<"span">, "className">,
+    VariantProps<typeof listRowDetailVariants> {
+  className?: string;
+}
+
+export function ListRowDetail({
+  lines,
+  className,
+  ...props
+}: ListRowDetailProps) {
+  return (
+    <span {...props} className={listRowDetailVariants({ lines, className })} />
+  );
 }

@@ -94,8 +94,10 @@ variables: override one in `@theme`, not by setting `--color-focus-ring`. For
 the same reason, the `vellum` and `vellum-flush` utilities turn solid under
 reduced transparency but `bg-vellum` does not, so use the utilities.
 
-Each app has its own hue, set by `data-app` on `<html>`: Notebook keeps the
-default yellow (tangerine in light mode, where a yellow can't be read) and
-`plates` is a soft green. The
-hue replaces only the accent tokens; the neutrals are plain greys in every app.
+The theme's accent is a yellow (tangerine in light mode, where a yellow can't be
+read). An app with a hue of its own overrides the accent tokens in its own `@theme`,
+each as one `light-dark()` value, as [Overriding tokens](#overriding-tokens)
+shows. Set `--color-accent-fill` there too: in light mode accent text has to be
+dark, so the fill needs a brighter tone. The neutrals are plain greys in every
+app.
 A component never needs to know which app it is in.

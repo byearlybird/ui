@@ -17,7 +17,8 @@ here rather than reaching for a raw value at a usage site.
 | Fill   | `accent-fill`                                                            |
 | Layer  | `vellum`, `vellum-flush`, `vellum-opaque`, `vellum-edge`                 |
 
-Every token also has a light value. No light accent reads both as text on the
+Every color is one `light-dark(light, dark)` value, so a token has both modes
+in one place. No light accent reads both as text on the
 page and as a fill under `on-fill`, so fill with `accent-fill`, never `accent`.
 In light mode that fill reaches only 3:1 under `on-fill`, enough for icons and
 large text but not small text.
@@ -39,8 +40,39 @@ The layers follow stationery, and `theme.css` says why by the tokens. Use the
 together), and `shadow-float` or `shadow-lifted` for the two heights above
 the page.
 
-The theme follows the system: dark by default, and a light palette when the
-system prefers light. There is no in-app switch.
+The theme follows the system: dark or light, as the system prefers. There is no
+in-app switch, but an app can pin a mode for the whole page:
+
+```css
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+}
+```
+
+Pin it in CSS, on `:root`. The build rewrites `light-dark()` for older
+browsers, and that fallback reads only `color-scheme` set in a stylesheet. It
+also picks the mode once, at the root, so a nested `color-scheme` does not
+change the tokens.
+
+## Overriding tokens
+
+An app overrides a token in its own `@theme`, after the import. Give a color
+both modes with `light-dark()`, or one value for both:
+
+```css
+@import "@byearlybird/ui/theme.css";
+
+@theme {
+  --color-accent: light-dark(#2f7a5c, #7fd1a8);
+  --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+```
+
+`accent-fill` has its own light value, so an app that changes the accent sets
+it too.
 
 Each app has its own hue, set by `data-app` on `<html>`: Notebook keeps the
 default yellow (tangerine in light mode, where a yellow can't be read) and

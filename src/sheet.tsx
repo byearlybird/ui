@@ -99,9 +99,9 @@ const sheetPopupVariants = cva(
   {
     variants: {
       side: {
-        left: "[transform:translateX(var(--drawer-swipe-movement-x,0px))] border-e border-vellum-edge shadow-[-3rem_0_0_var(--color-vellum-opaque),var(--shadow-float)] data-ending-style:[transform:translateX(-100%)] data-starting-style:[transform:translateX(-100%)]",
+        left: "[transform:translateX(var(--drawer-swipe-movement-x,0px))] border-e border-vellum-edge shadow-[-3rem_0_0_--theme(--color-vellum-opaque_inline),var(--shadow-float)] data-ending-style:[transform:translateX(-100%)] data-starting-style:[transform:translateX(-100%)]",
         right:
-          "[transform:translateX(var(--drawer-swipe-movement-x,0px))] border-s border-vellum-edge shadow-[3rem_0_0_var(--color-vellum-opaque),var(--shadow-float)] data-ending-style:[transform:translateX(100%)] data-starting-style:[transform:translateX(100%)]",
+          "[transform:translateX(var(--drawer-swipe-movement-x,0px))] border-s border-vellum-edge shadow-[3rem_0_0_--theme(--color-vellum-opaque_inline),var(--shadow-float)] data-ending-style:[transform:translateX(100%)] data-starting-style:[transform:translateX(100%)]",
         bottom:
           "w-full snap-end pt-(--sheet-bar-top) [--sheet-padding-bottom:calc(var(--safe-bottom,0px)+2rem)] [--sheet-bar-top:1.5rem] [--sheet-content-top:0.5rem] rounded-t-overlay border-t border-vellum-edge shadow-float transition-[height,opacity] data-ending-style:opacity-[0.999] data-[closed-by=swipe]:duration-0",
       },

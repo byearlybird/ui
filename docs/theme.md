@@ -17,7 +17,8 @@ here rather than reaching for a raw value at a usage site.
 | Fill   | `accent-fill`                                                            |
 | Layer  | `vellum`, `vellum-flush`, `vellum-opaque`, `vellum-edge`                 |
 
-Every token also has a light value. No light accent reads both as text on the
+Every color is one `light-dark(light, dark)` value, so a token has both modes
+in one place. No light accent reads both as text on the
 page and as a fill under `on-fill`, so fill with `accent-fill`, never `accent`.
 In light mode that fill reaches only 3:1 under `on-fill`, enough for icons and
 large text but not small text.
@@ -26,26 +27,77 @@ The type scale (`text-display`, `text-title`, `text-heading`, `text-subhead`,
 `text-body`, `text-label`, `text-control`, `text-caption`, `text-micro`) carries
 its own line-height, letter-spacing, and weight, so it needs no companion
 utilities.
-Karla, set on the root as `font-sans`, for all text. A screen's large title
+Karla, set on the root as `font-sans`, for all text. The theme names it but
+does not load it: the app loads Karla itself (for example with
+`@fontsource-variable/karla`), or sets its own `--font-sans`. A screen's large title
 (`page-title`, the title scale in `font-title`) and the welcome wordmark use
 `--font-title`, Karla unless an app sets its own in its `@theme`, as Plates
-does with Fraunces. Three radii:
+does with Fraunces. Four radii:
 `rounded-content` for surfaces such as cards, sheets and menus, `rounded-detail`
-for small things inside them such as checkboxes and highlighted rows, and
-`rounded-control` for buttons and fields.
+for small things inside them such as checkboxes and highlighted rows,
+`rounded-control` for buttons and fields, and `rounded-field` for a control too
+tall to be a pill, such as a textarea or the search palette.
 
 The layers follow stationery, and `theme.css` says why by the tokens. Use the
 `vellum` and `vellum-flush` utilities for the material (tint and blur
 together), and `shadow-float` or `shadow-lifted` for the two heights above
 the page.
 
-The theme follows the system: dark by default, and a light palette when the
-system prefers light. There is no in-app switch.
+The theme follows the system: dark or light, as the system prefers. There is no
+in-app switch, but an app can pin a mode for the whole page:
+
+```css
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+}
+```
+
+Pin it in CSS, on `:root`. The build rewrites `light-dark()` for older
+browsers, and that fallback reads only `color-scheme` set in a stylesheet. It
+also picks the mode once, at the root, so a nested `color-scheme` does not
+change the tokens.
+
+## Overriding tokens
+
+An app overrides a token in its own `@theme`, after the import. Give a color
+both modes with `light-dark()`, or one value for both:
+
+```css
+@import "@byearlybird/ui/theme.css";
+
+@theme {
+  --color-accent: light-dark(#2f7a5c, #7fd1a8);
+  --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+}
+```
+
+`accent-fill` has its own light value, so an app that changes the accent sets
+it too.
+
+A token can also be overridden on one part of the page, by setting the variable
+on a wrapper:
+
+```css
+.promo {
+  --color-accent: light-dark(#2f7a5c, #7fd1a8);
+  --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
+}
+```
+
+`focus-ring` and the `vellum` tones are made from other tokens, and work out
+their value on the element that uses them, so they follow a wrapper's `accent`,
+`bg` or `surface-hover` without being set again. They are formulas rather than
+variables: override one in `@theme`, not by setting `--color-focus-ring`. For
+the same reason, the `vellum` and `vellum-flush` utilities turn solid under
+reduced transparency but `bg-vellum` does not, so use the utilities.
 
 The theme's accent is a yellow (tangerine in light mode, where a yellow can't be
-read). An app with a hue of its own overrides the accent tokens on `:root` in its
-own CSS, after importing the theme, with a light-mode value in a
-`prefers-color-scheme: light` block. Set `--color-accent-fill` there too: in light
-mode accent text has to be dark, so the fill needs a brighter tone. The
-neutrals are plain greys in every app.
+read). An app with a hue of its own overrides the accent tokens in its own `@theme`,
+each as one `light-dark()` value, as [Overriding tokens](#overriding-tokens)
+shows. Set `--color-accent-fill` there too: in light mode accent text has to be
+dark, so the fill needs a brighter tone. The neutrals are plain greys in every
+app.
 A component never needs to know which app it is in.

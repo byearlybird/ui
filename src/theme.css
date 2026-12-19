@@ -1,4 +1,3 @@
-@import "@fontsource-variable/karla";
 @import "tailwindcss";
 
 /* The components' classes, found wherever the package is installed: the path is
@@ -8,68 +7,61 @@
 @custom-variant aria-current (&[aria-current="page"]);
 
 @theme {
-  /* The product palette is intentionally closed: use semantic tokens only. */
+  /* The product palette is intentionally closed: use semantic tokens only.
+
+     Each color is `light-dark(light, dark)`, picked by the `color-scheme` of
+     the element it is used on, so an app overrides a token once for both
+     modes, and `color-scheme: light` or `dark` on any element pins it.
+
+     Light mode inverts the roles: `action` turns ink-dark and `on-fill`
+     paper-light, so the fills `on-fill` sits on (action, danger) are dark
+     enough to carry light text. Accent splits: dark for text, and a brighter
+     `accent-fill` that clears only 3:1 under `on-fill`, enough for icons and
+     large text. A light yellow can't do either, so the default light accent is
+     tangerine. */
   --color-*: initial;
-  --color-bg: #0b0a09;
-  --color-scrim: #000000;
-  --color-surface: #181715;
-  --color-surface-hover: #23211f;
-  --color-border: #282624;
-  --color-border-strong: #43403c;
-  --color-text-disabled: #55524e;
-  --color-text-muted: #9c9993;
-  --color-text: #faf9f5;
+  --color-bg: light-dark(#faf9f5, #0b0a09);
+  --color-scrim: light-dark(#464340, #000000);
+  --color-surface: light-dark(#ffffff, #181715);
+  --color-surface-hover: light-dark(#f1efea, #23211f);
+  --color-border: light-dark(#e9e7e1, #282624);
+  --color-border-strong: light-dark(#c6c3bc, #43403c);
+  --color-text-disabled: light-dark(#b6b3ac, #55524e);
+  --color-text-muted: light-dark(#69665f, #9c9993);
+  --color-text: light-dark(#141413, #faf9f5);
 
-  --color-action: #faf9f5;
-  --color-action-hover: #ffffff;
+  --color-action: light-dark(#141413, #faf9f5);
+  --color-action-hover: light-dark(#302e2b, #ffffff);
 
-  --color-accent: #f6c16b;
-  --color-accent-hover: #ffd390;
-  --color-accent-border: #543e1a;
+  --color-accent: light-dark(#a85412, #f6c16b);
+  --color-accent-hover: light-dark(#8f470f, #ffd390);
+  --color-accent-border: light-dark(#fcd9c5, #543e1a);
   /* In light, accent text has to be dark to read on the page, so the fill is a brighter tone. */
-  --color-accent-fill: var(--color-accent);
+  --color-accent-fill: light-dark(#e37215, var(--color-accent));
 
-  --color-info: #69b5e5;
-  --color-info-hover: #7fbfe8;
-  --color-info-border: #264c64;
+  --color-info: light-dark(#1d6a9c, #69b5e5);
+  --color-info-hover: light-dark(#175a85, #7fbfe8);
+  --color-info-border: light-dark(#b7d5e9, #264c64);
 
-  --color-danger: #ec6567;
-  --color-danger-hover: #ef7b7d;
-  --color-danger-border: #642628;
+  --color-danger: light-dark(#bd3538, #ec6567);
+  --color-danger-hover: light-dark(#a52d30, #ef7b7d);
+  --color-danger-border: light-dark(#efbfc0, #642628);
 
-  --color-success: #65ec7d;
-  --color-success-hover: #7bef90;
-  --color-success-border: #266432;
+  --color-success: light-dark(#1d7d36, #65ec7d);
+  --color-success-hover: light-dark(#186a2d, #7bef90);
+  --color-success-border: light-dark(#bde2c6, #266432);
 
-  --color-on-fill: #0b0a09;
-  --color-focus-ring: var(--color-accent);
-  --color-fill-disabled: #181715;
+  --color-on-fill: light-dark(#faf9f5, #0b0a09);
+  --color-fill-disabled: light-dark(#f1efea, #181715);
 
-  /* Content sits on paper (`bg`), headers included; anything the content passes under or that
-     floats over it is vellum. Only what sits above the page casts a shadow. */
-  --color-vellum: color-mix(
-    in oklab,
-    var(--color-surface-hover) 72%,
-    transparent
-  );
-  --color-vellum-edge: rgb(255 255 255 / 0.1);
-  /* Vellum's tone where a scrim already hides the page (sheets, dialogs), made
-     opaque so a sticky row inside can match the panel exactly. */
-  --color-vellum-opaque: color-mix(
-    in oklab,
-    var(--color-surface-hover) 72%,
-    var(--color-bg)
-  );
-  /* Vellum laid flush on the paper, for a sticky bar the content scrolls
-     under: the paper's own tone, so it reads as the page until something
-     passes beneath it. */
-  --color-vellum-flush: color-mix(in oklab, var(--color-bg) 85%, transparent);
-  --color-lift-shade: rgb(0 0 0 / 0.6);
+  --color-vellum-edge: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
+  --color-lift-shade: light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.6));
   --shadow-float: 0 10px 30px -12px var(--color-lift-shade);
   --shadow-lifted:
     0 2px 6px -2px var(--color-lift-shade),
     0 22px 44px -12px var(--color-lift-shade);
 
+  /* Named, not loaded: an app loads the face itself, or the system face stands in. */
   --font-sans: "Karla Variable", ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-sans);
 
@@ -116,6 +108,8 @@
   --radius-overlay: 16px;
   --radius-content: 12px;
   --radius-detail: 6px;
+  /* A control too tall to be a pill, such as a textarea or the search palette. */
+  --radius-field: 1.5rem;
   --radius-control: 999px;
 
   --animate-thinking: draw-lift 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
@@ -135,9 +129,37 @@
   }
 }
 
+/* Tokens made from other tokens. Inline, so a utility carries the formula
+   itself and resolves it where it is used: an app that overrides `accent`
+   or `bg` on a wrapper changes these inside it too. An app overrides one of
+   these in its own `@theme`, not by setting the variable. */
+@theme inline {
+  --color-focus-ring: var(--color-accent);
+
+  /* Content sits on paper (`bg`), headers included; anything the content passes under or that
+     floats over it is vellum. Only what sits above the page casts a shadow. */
+  --color-vellum: light-dark(
+    color-mix(in oklab, var(--color-bg) 78%, transparent),
+    color-mix(in oklab, var(--color-surface-hover) 72%, transparent)
+  );
+
+  /* Vellum's tone where a scrim already hides the page (sheets, dialogs), made
+     opaque so a sticky row inside can match the panel exactly. */
+  --color-vellum-opaque: light-dark(
+    var(--color-bg),
+    color-mix(in oklab, var(--color-surface-hover) 72%, var(--color-bg))
+  );
+
+  /* Vellum laid flush on the paper, for a sticky bar the content scrolls
+     under: the paper's own tone, so it reads as the page until something
+     passes beneath it. */
+  --color-vellum-flush: color-mix(in oklab, var(--color-bg) 85%, transparent);
+}
+
 @layer base {
   :root {
-    color-scheme: dark;
+    /* Follows the system setting; an app pins a mode by setting `color-scheme`. */
+    color-scheme: light dark;
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
@@ -148,55 +170,6 @@
        26+ reports a zero bottom inset even with the home indicator over the
        page, so the floor has to clear the indicator itself. */
     --safe-bottom: max(env(safe-area-inset-bottom, 0px), 1.5rem);
-  }
-
-  /* Light mode follows the system setting; there is no in-app switch. The
-     roles invert: `action` turns ink-dark and `on-fill` paper-light, so the
-     fills `on-fill` sits on (action, danger) are dark enough to carry light
-     text. Accent splits: dark for text, and a brighter `accent-fill` that
-     clears only 3:1 under `on-fill`, enough for icons and large text. A light
-     yellow can't do either, so the default light accent is tangerine. */
-  @media (prefers-color-scheme: light) {
-    :root {
-      color-scheme: light;
-      --color-bg: #faf9f5;
-      --color-scrim: #464340;
-      --color-surface: #ffffff;
-      --color-surface-hover: #f1efea;
-      --color-border: #e9e7e1;
-      --color-border-strong: #c6c3bc;
-      --color-text-disabled: #b6b3ac;
-      --color-text-muted: #69665f;
-      --color-text: #141413;
-
-      --color-action: #141413;
-      --color-action-hover: #302e2b;
-
-      --color-accent: #a85412;
-      --color-accent-hover: #8f470f;
-      --color-accent-border: #fcd9c5;
-      --color-accent-fill: #e37215;
-
-      --color-info: #1d6a9c;
-      --color-info-hover: #175a85;
-      --color-info-border: #b7d5e9;
-
-      --color-danger: #bd3538;
-      --color-danger-hover: #a52d30;
-      --color-danger-border: #efbfc0;
-
-      --color-success: #1d7d36;
-      --color-success-hover: #186a2d;
-      --color-success-border: #bde2c6;
-
-      --color-on-fill: #faf9f5;
-      --color-fill-disabled: #f1efea;
-
-      --color-vellum: color-mix(in oklab, var(--color-bg) 78%, transparent);
-      --color-vellum-edge: rgb(0 0 0 / 0.08);
-      --color-vellum-opaque: var(--color-bg);
-      --color-lift-shade: rgb(0 0 0 / 0.15);
-    }
   }
 
   html,
@@ -243,30 +216,29 @@
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --color-vellum: var(--color-surface);
-    --color-vellum-flush: var(--color-bg);
-  }
-}
-
+/* The tone is set on the element, not read from `:root`, so it follows a wrapper that overrides
+   `bg` or `surface-hover`. `vellum-until-end` reads it in its keyframes too. */
 @utility vellum {
-  background-color: var(--color-vellum);
+  --vellum-tone: --theme(--color-vellum inline);
+  background-color: var(--vellum-tone);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 
   @media (prefers-reduced-transparency: reduce) {
+    --vellum-tone: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 
 @utility vellum-flush {
-  background-color: var(--color-vellum-flush);
+  --vellum-tone: --theme(--color-vellum-flush inline);
+  background-color: var(--vellum-tone);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 
   @media (prefers-reduced-transparency: reduce) {
+    --vellum-tone: var(--color-bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -306,7 +278,7 @@
 @keyframes vellum-out {
   from {
     border-top-color: var(--color-vellum-edge);
-    background-color: var(--color-vellum);
+    background-color: var(--vellum-tone);
   }
 }
 

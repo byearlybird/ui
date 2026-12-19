@@ -19,7 +19,6 @@ bun install
 bun run dev          # the component demo at http://localhost:3000
 bun run typecheck
 bun run build        # the package in dist/ and the demo as a static site in out/
-bun publish          # builds the package first
 ```
 
 - `src/`: the published library. Export new components from `src/index.ts`.
@@ -54,6 +53,20 @@ export function Intents() {
 - Import from `@byearlybird/ui`, as an app would, not from `src`.
 - Show states side by side rather than behind controls -- a story is a
   fixed arrangement, so put the disabled and invalid cases on the page.
+
+## Releasing
+
+Pushing a version tag publishes the package to npm through
+`.github/workflows/publish.yml`:
+
+```bash
+npm version patch          # or minor, major: bumps, commits and tags
+git push --follow-tags
+```
+
+The workflow signs in with npm trusted publishing, so there is no token. npm's
+settings for the package must name `byearlybird/ui`, `publish.yml` and the
+`npm` environment.
 
 ## Reference
 

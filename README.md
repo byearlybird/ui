@@ -58,13 +58,16 @@ export function Intents() {
 
 ## Releasing
 
-Pushing a version tag publishes the package to npm through
-`.github/workflows/publish.yml`:
+Merging a version bump to `main` publishes it. Bump the version in a pull
+request:
 
 ```bash
-npm version patch          # or minor, major: bumps, commits and tags
-git push --follow-tags
+npm version minor --no-git-tag-version   # or patch, major
 ```
+
+Once it merges, `.github/workflows/publish.yml` sees a version that npm doesn't
+have yet, publishes it, and creates its `v` tag and GitHub release. Don't push
+tags by hand.
 
 The workflow signs in with npm trusted publishing, so there is no token. npm's
 settings for the package must name `byearlybird/ui`, `publish.yml` and the

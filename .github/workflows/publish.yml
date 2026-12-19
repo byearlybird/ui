@@ -1,11 +1,14 @@
 name: Publish
 
+# Merging a version bump to main is the release: a version npm doesn't have yet
+# is published, then tagged with a GitHub release. Any other push is a no-op.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths: [package.json]
 
 permissions:
-  contents: read
+  contents: write # to create the tag and release
   id-token: write
 
 jobs:
@@ -23,10 +26,30 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: bun install --frozen-lockfile
-      - run: bun fmt --check
-      - run: bun lint
-      - run: bun check
-      - name: Check the tag matches package.json
-        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
-      - run: npm publish
+      - name: Check whether this version is new
+        id: version
+        run: |
+          version=$(jq -r .version package.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "$(jq -r .name package.json)@$version" version > /dev/null 2>&1; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            echo "$version is already on npm; nothing to release."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.new == 'true'
+        run: bun install --frozen-lockfile
+      - if: steps.version.outputs.new == 'true'
+        run: bun fmt --check
+      - if: steps.version.outputs.new == 'true'
+        run: bun lint
+      - if: steps.version.outputs.new == 'true'
+        run: bun check
+      - if: steps.version.outputs.new == 'true'
+        run: npm publish
+      # Made here rather than pushed by hand: a tag created with the workflow's
+      # token would not start another workflow.
+      - if: steps.version.outputs.new == 'true'
+        run: gh release create "v${{ steps.version.outputs.version }}" --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,10 +1,10 @@
 import { SquaresFourIcon, ListIcon } from "@phosphor-icons/react";
 import {
   Button,
-  Drawer,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerTrigger,
+  Sheet,
+  SheetPopup,
+  SheetTitle,
+  SheetTrigger,
   EmptyState,
 } from "@byearlybird/ui";
 import { useState, useSyncExternalStore } from "react";
@@ -62,16 +62,16 @@ export function App() {
         <p aria-hidden className="truncate text-heading text-text">
           {current?.title}
         </p>
-        <Drawer side="bottom" open={pickerOpen} onOpenChange={setPickerOpen}>
-          <DrawerTrigger
+        <Sheet side="bottom" open={pickerOpen} onOpenChange={setPickerOpen}>
+          <SheetTrigger
             render={
               <Button aria-label="Components" intent="ghost" size="icon" />
             }
           >
             <ListIcon />
-          </DrawerTrigger>
-          <DrawerPopup>
-            <DrawerTitle>Components</DrawerTitle>
+          </SheetTrigger>
+          <SheetPopup>
+            <SheetTitle>Components</SheetTitle>
             <nav
               aria-label="Components"
               className="-mx-3 flex flex-col gap-0.5"
@@ -81,8 +81,8 @@ export function App() {
                 onNavigate={() => setPickerOpen(false)}
               />
             </nav>
-          </DrawerPopup>
-        </Drawer>
+          </SheetPopup>
+        </Sheet>
       </header>
 
       <main

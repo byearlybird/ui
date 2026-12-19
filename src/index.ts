@@ -55,22 +55,27 @@ export type {
   DialogTitleProps,
 } from "./dialog";
 export {
-  Drawer,
-  DrawerCloseButton,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerTrigger,
-} from "./drawer";
+  Sheet,
+  SheetBar,
+  SheetCloseButton,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetPopup,
+  SheetTitle,
+  SheetTrigger,
+} from "./sheet";
 export type {
-  DrawerCloseButtonProps,
-  DrawerDescriptionProps,
-  DrawerPopupProps,
-  DrawerProps,
-  DrawerTitleDisplay,
-  DrawerTitleProps,
-} from "./drawer";
+  SheetBarProps,
+  SheetCloseButtonProps,
+  SheetDescriptionProps,
+  SheetHeaderProps,
+  SheetPopupProps,
+  SheetProps,
+  SheetSide,
+  SheetSize,
+  SheetTitleProps,
+} from "./sheet";
 export { EmptyState } from "./empty-state";
 export type { EmptyStateProps } from "./empty-state";
 export { Field, FieldDescription, FieldError, FieldLabel } from "./field";
@@ -120,18 +125,30 @@ export type {
   SelectTriggerProps,
   SelectValueProps,
 } from "./select";
-export { Sheet } from "./sheet";
-export type { SheetProps } from "./sheet";
 export { SidebarNav, SidebarNavItem } from "./sidebar-nav";
 export type { SidebarNavItemProps, SidebarNavProps } from "./sidebar-nav";
-export { Slider } from "./slider";
-export type { SliderProps } from "./slider";
+export { Slider, SliderBand, SliderScale } from "./slider";
+export type { SliderBandProps, SliderProps } from "./slider";
 export { Stat } from "./stat";
 export type { StatProps } from "./stat";
 export { Switch } from "./switch";
 export type { SwitchProps } from "./switch";
-export { ListRow } from "./list-row";
-export type { ListRowProps } from "./list-row";
+export {
+  ListRow,
+  ListRowContent,
+  ListRowDetail,
+  ListRowLeading,
+  ListRowMeta,
+  ListRowTitle,
+} from "./list-row";
+export type {
+  ListRowContentProps,
+  ListRowDetailProps,
+  ListRowLeadingProps,
+  ListRowMetaProps,
+  ListRowProps,
+  ListRowTitleProps,
+} from "./list-row";
 export { TabBar, TabBarItem } from "./tab-bar";
 export type { TabBarItemProps, TabBarProps } from "./tab-bar";
 export { TextButton } from "./text-button";

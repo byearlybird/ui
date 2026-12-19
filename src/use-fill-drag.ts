@@ -115,7 +115,7 @@ export function useFillDrag(
     // A tap's click is aimed at whatever is under the finger once the press
     // ends -- after our own `click()` has re-rendered. If that moved the
     // layout (a bottom sheet shrinking, say), it can land outside the
-    // container, where `onClickCapture` can't swallow it and a drawer reads it
+    // container, where `onClickCapture` can't swallow it and a sheet reads it
     // as a press outside and closes. Cancelling the touchend stops that click,
     // so `onClickCapture` won't see one to swallow and the press ends here. A
     // touchend the browser won't let us cancel still sends its click, so the

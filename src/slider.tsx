@@ -76,7 +76,8 @@ export function Slider({
                   ? (_formatted, value) => getAriaValueText(value)
                   : undefined
               }
-              className="size-6 rounded-control border-3 border-surface bg-action shadow-float outline-none transition-[scale] duration-150 ease-spring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-dragging:scale-110 motion-reduce:transition-none"
+              // `has-`, as the focus goes to the range input inside the thumb.
+              className="size-6 rounded-control border-3 border-surface bg-action shadow-float transition-[scale] duration-150 ease-spring has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring data-dragging:scale-110 motion-reduce:transition-none"
             />
           </BaseSlider.Track>
         </BaseSlider.Control>

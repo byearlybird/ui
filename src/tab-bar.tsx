@@ -63,7 +63,7 @@ export function TabBarItem({
       "aria-current": active ? "page" : undefined,
       "data-slot": "tab-bar-item",
       className: cx(
-        "relative flex min-w-22 flex-col items-center justify-center gap-0.5 rounded-control px-2.5 py-1.5 text-caption font-medium whitespace-nowrap text-text-muted no-underline transition-colors duration-150 outline-none select-none not-in-data-held:hover:not-aria-current:bg-surface-hover not-in-data-held:hover:not-aria-current:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring not-in-data-held:aria-current:text-accent data-targeted:text-accent motion-reduce:transition-none [&>svg]:size-6",
+        "relative flex min-w-22 flex-col items-center justify-center gap-0.5 rounded-control px-2.5 py-1.5 text-caption font-medium whitespace-nowrap text-text-muted no-underline transition-colors duration-150 select-none not-in-data-held:hover:not-aria-current:bg-surface-hover not-in-data-held:hover:not-aria-current:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring not-in-data-held:aria-current:text-accent data-targeted:text-accent motion-reduce:transition-none [&>svg]:size-6",
         className,
       ),
     },

@@ -69,7 +69,7 @@ export function SegmentedControl({
 }
 
 const segmentedControlItemVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 rounded-control text-label font-medium whitespace-nowrap text-text-muted transition-colors duration-150 outline-none select-none not-in-data-held:hover:not-data-checked:not-data-disabled:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled motion-reduce:transition-none [&>svg]:size-4",
+  "relative inline-flex items-center justify-center gap-2 rounded-control text-label font-medium whitespace-nowrap text-text-muted transition-colors duration-150 select-none not-in-data-held:hover:not-data-checked:not-data-disabled:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled motion-reduce:transition-none [&>svg]:size-4",
   {
     variants: {
       intent: {

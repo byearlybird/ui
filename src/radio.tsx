@@ -27,7 +27,7 @@ export function Radio({ className, ...props }: RadioProps) {
     <BaseRadio.Root
       {...props}
       className={cx(
-        "inline-flex size-5 shrink-0 items-center justify-center rounded-control border border-border-strong transition-colors duration-150 outline-none hover:not-data-disabled:not-data-checked:border-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-checked:border-action data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled motion-reduce:transition-none",
+        "inline-flex size-5 shrink-0 items-center justify-center rounded-control border border-border-strong transition-colors duration-150 hover:not-data-disabled:not-data-checked:border-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-checked:border-action data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled motion-reduce:transition-none",
         className,
       )}
     >

@@ -14,7 +14,7 @@ const cardVariants = cva(
       interaction: {
         static: "",
         pressable:
-          "outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-hover aria-current:border-border-strong aria-current:bg-surface-hover motion-reduce:transition-none",
+          "transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-hover aria-current:border-border-strong aria-current:bg-surface-hover motion-reduce:transition-none",
       },
     },
     defaultVariants: {

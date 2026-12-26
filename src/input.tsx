@@ -15,7 +15,7 @@ export function Input({ className, ref, ...props }: InputProps) {
       ref={ref}
       data-slot="input"
       className={cx(
-        "min-h-10 w-full min-w-0 rounded-control border border-border bg-surface-hover px-4 text-body text-text caret-accent [&[type=password]]:[font-size-adjust:0.35] outline-none transition-colors duration-150 ease-out motion-reduce:transition-none placeholder:text-text-disabled hover:not-data-disabled:border-border-strong focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring aria-invalid:border-danger data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled data-disabled:text-text-disabled data-invalid:border-danger",
+        "min-h-10 w-full min-w-0 rounded-control border border-border bg-surface-hover px-4 text-body text-text caret-accent [&[type=password]]:[font-size-adjust:0.35] transition-colors duration-150 ease-out motion-reduce:transition-none placeholder:text-text-disabled hover:not-data-disabled:border-border-strong focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring aria-invalid:border-danger data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled data-disabled:text-text-disabled data-invalid:border-danger",
         className,
       )}
     />
@@ -121,7 +121,7 @@ export function Textarea({ className, rows = 4, ...props }: TextareaProps) {
         // A pill radius would balloon on a tall box. `field` is more than half of
         // min-h-10, so the browser clamps it and a single row still reads as
         // the same shape as `Input`.
-        "block min-h-10 w-full min-w-0 resize-y rounded-field border border-border bg-surface-hover px-4 py-2 text-body text-text caret-accent outline-none transition-colors duration-150 ease-out motion-reduce:transition-none placeholder:text-text-disabled hover:not-data-disabled:border-border-strong focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring aria-invalid:border-danger data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled data-disabled:text-text-disabled data-invalid:border-danger",
+        "block min-h-10 w-full min-w-0 resize-y rounded-field border border-border bg-surface-hover px-4 py-2 text-body text-text caret-accent transition-colors duration-150 ease-out motion-reduce:transition-none placeholder:text-text-disabled hover:not-data-disabled:border-border-strong focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring aria-invalid:border-danger data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled data-disabled:text-text-disabled data-invalid:border-danger",
         className,
       )}
     />

@@ -50,7 +50,7 @@ export function ScrollAreaViewport({
     <BaseScrollArea.Viewport
       {...props}
       className={cx(
-        "h-full outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring",
+        "h-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring",
         className,
       )}
     />

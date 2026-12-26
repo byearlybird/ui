@@ -3,13 +3,14 @@ import type { VariantProps } from "class-variance-authority";
 import type { Ref } from "react";
 
 const selectorFillMarkVariants = cva(
-  "pointer-events-none absolute top-0 left-0 rounded-control",
+  "pointer-events-none absolute top-0 left-0",
   {
     variants: {
       tone: {
-        quiet: "bg-surface-hover ring-1 ring-border-strong",
-        accent: "bg-accent-fill/15",
-        action: "bg-action",
+        quiet: "rounded-control bg-surface-hover ring-1 ring-border-strong",
+        accent: "rounded-control bg-accent-fill/15",
+        action: "rounded-control bg-action",
+        underline: "border-b-2 border-text",
       },
     },
     defaultVariants: { tone: "quiet" },

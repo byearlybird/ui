@@ -39,3 +39,23 @@ export function FillsAColumn() {
     </div>
   );
 }
+
+export function BothWays() {
+  return (
+    <ScrollArea
+      orientation="both"
+      className="h-64 max-w-md rounded-content border border-border bg-surface"
+    >
+      <ScrollAreaViewport className="p-5">
+        <div className="flex w-max flex-col gap-4 text-body text-text-muted">
+          {paragraphs.map((n) => (
+            <p key={n}>
+              Row {n} is one long line, wider than the area, so there is a bar
+              along the bottom for it as well as the one at the side.
+            </p>
+          ))}
+        </div>
+      </ScrollAreaViewport>
+    </ScrollArea>
+  );
+}

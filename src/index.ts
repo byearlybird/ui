@@ -99,6 +99,8 @@ export { Message } from "./message";
 export type { MessageProps } from "./message";
 export { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "./menu";
 export type { MenuItemProps, MenuPopupProps, MenuSeparatorProps } from "./menu";
+export { NavTabs, NavTabsItem } from "./nav-tabs";
+export type { NavTabsItemProps, NavTabsProps } from "./nav-tabs";
 export { Radio, RadioGroup } from "./radio";
 export type { RadioGroupProps, RadioProps } from "./radio";
 export { ResizeHandle } from "./resize-handle";

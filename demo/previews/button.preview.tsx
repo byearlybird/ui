@@ -1,5 +1,5 @@
 import { ArrowRightIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
-import { Button } from "@byearlybird/ui";
+import { Button, ButtonLink } from "@byearlybird/ui";
 
 export function Intents() {
   return (
@@ -48,6 +48,24 @@ export function WithIcons() {
         <TrashIcon />
         Delete
       </Button>
+    </div>
+  );
+}
+
+export function Links() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <ButtonLink href="#button">Primary</ButtonLink>
+      <ButtonLink href="#button" intent="secondary">
+        Secondary
+      </ButtonLink>
+      <ButtonLink href="#button" intent="ghost">
+        Ghost
+      </ButtonLink>
+      <ButtonLink href="#button" intent="secondary" size="sm">
+        Small
+        <ArrowRightIcon />
+      </ButtonLink>
     </div>
   );
 }

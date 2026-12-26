@@ -1,4 +1,5 @@
 import { Button as BaseButton } from "@base-ui/react/button";
+import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 
@@ -59,4 +60,34 @@ export function Button({
       className={buttonVariants({ intent, size, className })}
     />
   );
+}
+
+export interface ButtonLinkProps
+  extends
+    Omit<useRender.ComponentProps<"a">, "className">,
+    VariantProps<typeof buttonVariants> {
+  className?: string;
+}
+
+/**
+ * A link that looks like a `Button`, for going somewhere rather than doing something. A `Button`
+ * that renders an `<a>` is still announced as a button.
+ */
+export function ButtonLink({
+  className,
+  intent,
+  ref,
+  render,
+  size,
+  ...props
+}: ButtonLinkProps) {
+  return useRender({
+    defaultTagName: "a",
+    ref,
+    render,
+    props: {
+      ...props,
+      className: buttonVariants({ intent, size, className }),
+    },
+  });
 }

@@ -26,6 +26,10 @@ header row. `fab` is the round floating button for a screen's main action; the
 page positions it. Both are string unions rather than
 booleans -- add a variant here before reaching for a flag at a call site.
 
+`ButtonLink` takes the same `intent` and `size`, for a link that looks like a
+button. Don't render an `<a>` through `Button` instead: it would still be
+announced as a button. For a router's own link, pass it as `render`.
+
 `Input` stands alone for a bare field. Adornments go through `InputGroup`, which
 takes over the border, radius, and focus ring and strips the same chrome off the
 input inside it, so the assembly reads as one control instead of a box within a

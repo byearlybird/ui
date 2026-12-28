@@ -88,4 +88,4 @@ settings for the package must name `byearlybird/ui`, `publish.yml` and the
 
 ## License
 
-[Mozilla Public License 2.0](LICENSE).
+[Apache License 2.0](LICENSE).

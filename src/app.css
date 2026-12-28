@@ -1,0 +1,29 @@
+/* Makes the window an app's frame. Imported after `theme.css`; a website leaves it out. */
+
+@layer base {
+  html,
+  body,
+  #root {
+    /* The window is the app frame. WebKit bounces the document whatever
+       overscroll-behavior says, so the document is never scrollable at all:
+       every view owns its own scrolling regions. */
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    /* Text meant to be copied opts back in with `select-text`. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* WebKit won't take typing in a field that inherits `user-select: none`. */
+  input,
+  textarea,
+  [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}

@@ -16,8 +16,8 @@ const GroupContext = createContext<{ intent: Intent; size: Size }>({
 
 const ITEM_SLOT = "segmented-control-item";
 
-export interface SegmentedControlProps extends Omit<
-  BaseRadioGroup.Props,
+export interface SegmentedControlProps<Value> extends Omit<
+  BaseRadioGroup.Props<Value>,
   "className"
 > {
   intent?: Intent;
@@ -25,14 +25,14 @@ export interface SegmentedControlProps extends Omit<
   className?: string;
 }
 
-export function SegmentedControl({
+export function SegmentedControl<Value>({
   intent = "primary",
   size = "md",
   className,
   ref,
   children,
   ...props
-}: SegmentedControlProps) {
+}: SegmentedControlProps<Value>) {
   const { containerRef, fillRef, ...fill } = useSelectorFill(
     `[data-slot="${ITEM_SLOT}"][data-checked]`,
   );
@@ -74,9 +74,9 @@ const segmentedControlItemVariants = cva(
     variants: {
       intent: {
         primary:
-          "not-in-data-held:data-checked:text-on-fill data-targeted:text-on-fill",
+          "not-in-data-held:data-checked:text-on-fill data-targeted:text-on-fill fill-pending:data-checked:bg-action",
         secondary:
-          "not-in-data-held:data-checked:text-text data-targeted:text-text",
+          "not-in-data-held:data-checked:text-text data-targeted:text-text fill-pending:data-checked:bg-surface-hover fill-pending:data-checked:ring-1 fill-pending:data-checked:ring-border-strong",
       },
       size: {
         md: "h-8 px-4",

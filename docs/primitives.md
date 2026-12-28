@@ -98,7 +98,9 @@ where `NavTabs` navigates: use `NavTabs` when each choice has its own URL. On `T
 the fill up onto the pressed item, and sliding sideways has it follow the
 pointer; on release it settles on the nearest item and clicks it, so a link
 navigates and a segment is chosen as on a tap. With reduced motion the
-fill jumps instead.
+fill jumps instead. The fill needs React in the browser to place it. Until then,
+on a page rendered on a server, the current item of a `SidebarNav`, `NavTabs` or
+`SegmentedControl` draws the same look itself, so a nav can also stay static.
 
 `Thinking` and `Working` are the in-progress states, each a hand-drawn pen mark
 in `accent` that draws, rests, and lifts, one line of text tall. `Thinking`, a

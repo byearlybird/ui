@@ -55,7 +55,7 @@ export function SidebarNavItem({
       "aria-current": active ? "page" : undefined,
       // The outline is inset, as the nav often scrolls in an area that would clip it.
       className: cx(
-        "relative flex h-10 w-full items-center gap-3 rounded-control px-3 text-control text-text-muted no-underline transition-colors duration-150 hover:not-aria-current:bg-surface-hover hover:not-aria-current:text-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring aria-current:text-text motion-reduce:transition-none [&>svg]:size-5",
+        "relative flex h-10 w-full items-center gap-3 rounded-control px-3 text-control text-text-muted no-underline transition-colors duration-150 hover:not-aria-current:bg-surface-hover hover:not-aria-current:text-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring aria-current:text-text fill-pending:aria-current:bg-surface-hover fill-pending:aria-current:ring-1 fill-pending:aria-current:ring-border-strong motion-reduce:transition-none [&>svg]:size-5",
         className,
       ),
     },

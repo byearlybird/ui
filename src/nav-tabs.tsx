@@ -28,8 +28,9 @@ const navTabsItemVariants = cva(
   {
     variants: {
       variant: {
-        underline: "aria-current:text-text",
-        pill: "rounded-control px-4 hover:not-aria-current:bg-surface-hover aria-current:text-on-fill",
+        underline:
+          "aria-current:text-text fill-pending:aria-current:inset-shadow-[0_-2px_var(--color-text)]",
+        pill: "rounded-control px-4 hover:not-aria-current:bg-surface-hover aria-current:text-on-fill fill-pending:aria-current:bg-action",
       },
     },
   },

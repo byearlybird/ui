@@ -26,6 +26,8 @@ export interface SelectorFillMarkProps extends VariantProps<
 
 /**
  * Render it as the container's first child and give the items `relative` so they paint above it.
+ * It is hidden until `useSelectorFill` places it, so the current item repeats its look under
+ * `fill-pending:`.
  */
 export function SelectorFillMark({
   ref,
@@ -36,6 +38,7 @@ export function SelectorFillMark({
     <span
       ref={ref}
       aria-hidden
+      data-slot="selector-fill"
       hidden
       className={selectorFillMarkVariants({ tone, className })}
     />

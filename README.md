@@ -6,7 +6,12 @@ every app starts from, and the React primitives built on top of them.
 ```css
 /* the app's index.css */
 @import "@byearlybird/ui/theme.css";
+@import "@byearlybird/ui/app.css";
 ```
+
+`app.css` makes the window the app's frame. A website, whose document scrolls and
+whose text can be selected, leaves it out (see
+[Apps and websites](docs/theme.md#apps-and-websites)).
 
 The theme brings in Tailwind and points Tailwind at the library's classes.
 It is source for the app's own Tailwind build, not precompiled CSS.
@@ -25,6 +30,7 @@ bun run build        # the package in dist/ and the demo as a static site in out
 
 - `src/`: the published library. Export new components from `src/index.ts`.
 - `src/theme.css`: tokens, base resets and utilities.
+- `src/app.css`: the base styles that make the window an app's frame.
 - `demo/`: the demo app and its previews, not published.
 - `docs/`: the theme and component reference.
 

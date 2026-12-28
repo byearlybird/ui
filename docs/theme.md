@@ -2,6 +2,16 @@
 
 The tokens: colors, type, radii, layers and each app's hue. Part of [`@byearlybird/ui`](../README.md).
 
+## Apps and websites
+
+`@byearlybird/ui/theme.css` is the look: tokens, resets and utilities. Everything
+that uses the library imports it.
+
+`@byearlybird/ui/app.css` makes the window an app's frame, and an app imports it
+after the theme. The document never scrolls, so each view owns its scrolling
+regions, and text can't be selected unless it has `select-text`. A website, such
+as documentation, leaves it out.
+
 ## The palette is closed
 
 `--color-*: initial` drops Tailwind's stock colors, so `bg-white` and
@@ -27,9 +37,12 @@ The type scale (`text-display`, `text-title`, `text-heading`, `text-subhead`,
 `text-body`, `text-label`, `text-control`, `text-caption`, `text-micro`) carries
 its own line-height, letter-spacing, and weight, so it needs no companion
 utilities.
-Karla, set on the root as `font-sans`, for all text. The theme names it but
-does not load it: the app loads Karla itself (for example with
-`@fontsource-variable/karla`), or sets its own `--font-sans`. A screen's large title
+Karla, set on the root as `font-sans`, for all text, and Geist Mono
+(`font-mono`) for code. The theme names both but
+loads neither: the app loads them itself (for example with
+`@fontsource-variable/karla` and `@fontsource-variable/geist-mono`), or sets its
+own `--font-sans` and `--font-mono`. Unloaded, code falls back to the system's
+monospace face. A screen's large title
 (`page-title`, the title scale in `font-title`) and the welcome wordmark use
 `--font-title`, Karla unless an app sets its own in its `@theme`, as Plates
 does with Fraunces. Four radii:

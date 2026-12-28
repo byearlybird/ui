@@ -6,6 +6,10 @@
 
 @custom-variant aria-current (&[aria-current="page"]);
 
+/* An item whose container has a `SelectorFillMark` that isn't placed yet: until React runs, on a
+   page rendered on a server. The item draws the mark's look itself. */
+@custom-variant fill-pending (:where(:has(> [data-slot="selector-fill"][hidden])) &);
+
 @theme {
   /* The product palette is intentionally closed: use semantic tokens only.
 
@@ -64,6 +68,8 @@
   /* Named, not loaded: an app loads the face itself, or the system face stands in. */
   --font-sans: "Karla Variable", ui-sans-serif, system-ui, sans-serif;
   --font-title: var(--font-sans);
+  --font-mono:
+    "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-display: 2rem;
   --text-display--line-height: 1.1;
@@ -172,35 +178,12 @@
     --safe-bottom: max(env(safe-area-inset-bottom, 0px), 1.5rem);
   }
 
-  html,
-  body,
-  #root {
-    /* The window is the app frame. WebKit bounces the document whatever
-       overscroll-behavior says, so the document is never scrollable at all:
-       every view owns its own scrolling regions. */
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
-
   body {
     min-width: 20rem;
     margin: 0;
     background: var(--color-bg);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
-    /* Text meant to be copied opts back in with `select-text`. */
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* WebKit won't take typing in a field that inherits `user-select: none`. */
-  input,
-  textarea,
-  [contenteditable] {
-    -webkit-user-select: text;
-    user-select: text;
   }
 
   button,

@@ -47,7 +47,6 @@ export interface ButtonProps
 export function Button({
   className,
   intent,
-  ref,
   size,
   type = "button",
   ...props
@@ -55,7 +54,6 @@ export function Button({
   return (
     <BaseButton
       {...props}
-      ref={ref}
       type={type}
       className={buttonVariants({ intent, size, className })}
     />

@@ -59,22 +59,6 @@ export function Sheet({ side = "auto", ...props }: SheetProps) {
 
 export const SheetTrigger = BaseDrawer.Trigger;
 
-// A bottom sheet stays put when the software keyboard opens: moving its viewport up to the
-// keyboard's top would make the whole sheet jump. Its scrolling area ends at the keyboard's top
-// instead (`--drawer-keyboard-inset`, measured by Base UI's `VirtualKeyboardProvider`).
-//
-// The provider looks for something to scroll from the focused field up to the viewport, and must
-// not find the scroller that moves the sheet, so the viewport sits inside that scroller.
-const sheetViewportVariants = cva("", {
-  variants: {
-    side: {
-      left: "pointer-events-none fixed inset-0 z-50 flex justify-start",
-      right: "pointer-events-none fixed inset-0 z-50 flex justify-end",
-      bottom: "",
-    },
-  },
-});
-
 // `--sheet-padding-bottom` is the content's padding, not the scrolling area's: WebKit keeps a
 // sticky `SheetFooter` inside its scroller's padding, which would lift it by as much. A bottom
 // sheet's clears the home indicator (`--safe-bottom`).
@@ -314,7 +298,12 @@ export function SheetPopup({
       <BaseDrawer.Portal>
         {backdrop}
         <BaseDrawer.VirtualKeyboardProvider>
-          <BaseDrawer.Viewport className={sheetViewportVariants({ side })}>
+          <BaseDrawer.Viewport
+            className={cx(
+              "pointer-events-none fixed inset-0 z-50 flex",
+              side === "left" ? "justify-start" : "justify-end",
+            )}
+          >
             {popup}
           </BaseDrawer.Viewport>
         </BaseDrawer.VirtualKeyboardProvider>
@@ -336,11 +325,16 @@ export function SheetPopup({
         <div className="fixed inset-0 z-50 [animation-name:fade-in] [animation-timeline:--sheet-scroll] [animation-timing-function:linear] [animation-fill-mode:both] [animation-range-start:var(--sheet-overshoot)] supports-[animation-timeline:scroll()]:opacity-0">
           {backdrop}
         </div>
+        {/* Moving the viewport up for the software keyboard would make the whole sheet jump, so
+            its scrolling area ends at the keyboard's top instead (`--drawer-keyboard-inset`, which
+            this provider measures).
+
+            The provider looks for something to scroll from the focused field up to the viewport,
+            so the viewport sits inside the scroller that moves the sheet, to keep it from finding
+            that one. */}
         <BaseDrawer.VirtualKeyboardProvider>
           <BottomSheetScroller>
-            <BaseDrawer.Viewport className={sheetViewportVariants({ side })}>
-              {popup}
-            </BaseDrawer.Viewport>
+            <BaseDrawer.Viewport>{popup}</BaseDrawer.Viewport>
           </BottomSheetScroller>
         </BaseDrawer.VirtualKeyboardProvider>
       </div>

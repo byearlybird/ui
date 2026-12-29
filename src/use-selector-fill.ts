@@ -61,28 +61,21 @@ export function useSelectorFill(
     const container = containerRef.current;
     const fillMotion = motion.current;
     if (!container) return;
-    const resizes = new ResizeObserver(() => {
-      if (!held.current)
-        settleOnCurrent(
-          container,
-          fillRef.current,
-          fillMotion,
-          currentSelector,
-          false,
-        );
-    });
+    const settle = (animate: boolean) => {
+      if (held.current) return;
+      settleOnCurrent(
+        container,
+        fillRef.current,
+        fillMotion,
+        currentSelector,
+        animate,
+      );
+    };
+    const resizes = new ResizeObserver(() => settle(false));
     resizes.observe(container);
     // An item can become current without the container rendering, as when a
     // radio group checks a segment from the keyboard.
-    const marks = new MutationObserver(() => {
-      if (!held.current)
-        settleOnCurrent(
-          container,
-          fillRef.current,
-          fillMotion,
-          currentSelector,
-        );
-    });
+    const marks = new MutationObserver(() => settle(true));
     marks.observe(container, {
       subtree: true,
       attributeFilter: ["aria-current", "aria-checked", "data-checked"],

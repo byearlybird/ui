@@ -45,8 +45,9 @@ own `--font-sans` and `--font-mono`. Unloaded, code falls back to the system's
 monospace face. A screen's large title
 (`page-title`, the title scale in `font-title`) and the welcome wordmark use
 `--font-title`, Karla unless an app sets its own in its `@theme`, as Plates
-does with Fraunces. Four radii:
-`rounded-content` for surfaces such as cards, sheets and menus, `rounded-detail`
+does with Fraunces. Five radii:
+`rounded-overlay` for sheets and dialogs, `rounded-content` for surfaces such as
+cards and menus, `rounded-detail`
 for small things inside them such as checkboxes and highlighted rows,
 `rounded-control` for buttons and fields, and `rounded-field` for a control too
 tall to be a pill, such as a textarea or the search palette.

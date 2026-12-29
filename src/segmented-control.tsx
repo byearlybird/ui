@@ -76,7 +76,7 @@ const segmentedControlItemVariants = cva(
         primary:
           "not-in-data-held:data-checked:text-on-fill data-targeted:text-on-fill fill-pending:data-checked:bg-action",
         secondary:
-          "not-in-data-held:data-checked:text-text data-targeted:text-text fill-pending:data-checked:bg-surface-hover fill-pending:data-checked:ring-1 fill-pending:data-checked:ring-border-strong",
+          "not-in-data-held:data-checked:text-text data-targeted:text-text fill-pending:data-checked:bg-surface-hover fill-pending:data-checked:ring fill-pending:data-checked:ring-border-strong",
       },
       size: {
         md: "h-8 px-4",

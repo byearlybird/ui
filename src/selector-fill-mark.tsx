@@ -7,7 +7,7 @@ const selectorFillMarkVariants = cva(
   {
     variants: {
       tone: {
-        quiet: "rounded-control bg-surface-hover ring-1 ring-border-strong",
+        quiet: "rounded-control bg-surface-hover ring ring-border-strong",
         accent: "rounded-control bg-accent-fill/15",
         action: "rounded-control bg-action",
         underline: "border-b-2 border-text",

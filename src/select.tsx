@@ -27,7 +27,7 @@ export function SelectTrigger({
         onPointerDown?.(event);
       }}
       className={cx(
-        "group/select inline-flex min-h-10 w-full min-w-0 items-center justify-between gap-3 rounded-control border border-border bg-surface-hover ps-4 pe-3 text-start text-body text-text pop-field select-none hover:not-data-disabled:border-border-strong focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:bg-fill-disabled data-disabled:text-text-disabled data-invalid:border-danger data-popup-open:border-accent",
+        "group/select inline-flex min-h-10 w-full min-w-0 items-center justify-between gap-3 rounded-input border border-border bg-surface-hover ps-4 pe-3 text-start text-body text-text pop-field select-none hover:not-data-disabled:border-border-strong focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:bg-fill-disabled data-disabled:text-text-disabled data-invalid:border-danger data-popup-open:border-accent",
         className,
       )}
     >

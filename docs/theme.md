@@ -49,8 +49,16 @@ does with Fraunces. Five radii:
 `rounded-overlay` for sheets and dialogs, `rounded-content` for surfaces such as
 cards and menus, `rounded-detail`
 for small things inside them such as checkboxes and highlighted rows,
-`rounded-control` for buttons and fields, and `rounded-field` for a control too
+`rounded-control` for controls, and `rounded-field` for a control too
 tall to be a pill, such as a textarea or the search palette.
+
+Three more follow `control` until an app sets them: `rounded-button` for buttons
+and toggle buttons, `rounded-input` for inputs and select triggers, and
+`rounded-toggle` for switches, radios and sliders. The rest, such as segmented
+controls, navigation items, badges and chips, stay on `control`.
+
+`--border-width` is the thickness of every border, divider and selector outline.
+A bare `border` or `ring` uses it, so an app's own do too.
 
 The layers follow stationery, and `theme.css` says why by the tokens. Use the
 `vellum` and `vellum-flush` utilities for the material (tint and blur
@@ -100,6 +108,20 @@ on a wrapper:
   --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
 }
 ```
+
+Shape, line and height work the same way, so a theme can be switched while the
+app runs:
+
+```css
+[data-theme="poster"] {
+  --border-width: 2px;
+  --radius-button: 0;
+  --shadow-float: 5px 5px 0 var(--color-text);
+}
+```
+
+Set a whole theme on `:root`, not on a wrapper: dialogs, sheets, menus and other
+popups render in `body`, outside it.
 
 `focus-ring` and the `vellum` tones are made from other tokens, and work out
 their value on the element that uses them, so they follow a wrapper's `accent`,

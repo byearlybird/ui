@@ -59,10 +59,6 @@
 
   --color-vellum-edge: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
   --color-lift-shade: light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.6));
-  --shadow-float: 0 10px 30px -12px var(--color-lift-shade);
-  --shadow-lifted:
-    0 2px 6px -2px var(--color-lift-shade),
-    0 22px 44px -12px var(--color-lift-shade);
 
   /* Named, not loaded: an app loads the face itself, or the system face stands in. */
   --font-sans: "Karla Variable", ui-sans-serif, system-ui, sans-serif;
@@ -117,6 +113,9 @@
   --radius-field: 1.5rem;
   --radius-control: 999px;
 
+  /* Every hairline: component borders, dividers and the selector's outline. */
+  --border-width: 1px;
+
   --animate-thinking: draw-lift 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
   --animate-working: draw-lift 1.9s cubic-bezier(0.3, 0.1, 0.5, 1) infinite;
 
@@ -159,6 +158,31 @@
      under: the paper's own tone, so it reads as the page until something
      passes beneath it. */
   --color-vellum-flush: color-mix(in oklab, var(--color-bg) 85%, transparent);
+}
+
+/* Tokens with a default made from other tokens, that can still be set as variables. Tailwind
+   would write a shadow's value into its utility, out of a variable's reach, so each names itself
+   and carries its default as the fallback. `reference`, as declaring one would refer to itself. */
+@theme reference inline {
+  --shadow-float: var(
+    --shadow-float,
+    0 10px 30px -12px var(--color-lift-shade)
+  );
+  --shadow-lifted: var(
+    --shadow-lifted,
+    0 2px 6px -2px var(--color-lift-shade),
+    0 22px 44px -12px var(--color-lift-shade)
+  );
+
+  /* The shapes that can part from `control`: buttons, fields you type or pick in, and the small
+     round parts of switches, radios and sliders. */
+  --radius-button: var(--radius-button, var(--radius-control));
+  --radius-input: var(--radius-input, var(--radius-control));
+  --radius-toggle: var(--radius-toggle, var(--radius-control));
+
+  /* What a bare `border`, `border-b` or `ring` draws. */
+  --default-border-width: var(--border-width);
+  --default-ring-width: var(--border-width);
 }
 
 @layer base {
@@ -228,7 +252,7 @@
 
 /* It follows the nearest scroller; without scroll-driven animations the edge stays absent. */
 @utility edge-on-scroll {
-  border-bottom: 1px solid transparent;
+  border-bottom: var(--border-width) solid transparent;
 
   @supports (animation-timeline: scroll()) {
     animation: edge-in linear both;
@@ -246,7 +270,7 @@
 /* Without scroll-driven animations it stays, as content may be under it. */
 @utility vellum-until-end {
   @apply vellum;
-  border-top: 1px solid var(--color-vellum-edge);
+  border-top: var(--border-width) solid var(--color-vellum-edge);
 
   @supports (animation-timeline: scroll()) {
     border-top-color: transparent;

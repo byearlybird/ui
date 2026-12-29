@@ -1,2 +1,6 @@
 [serve.static]
 plugins = ["bun-plugin-tailwind"]
+
+[fmt]
+# Installed from other repositories, whose formatting they keep
+ignorePatterns = [".agents/**"]

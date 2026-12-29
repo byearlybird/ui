@@ -17,7 +17,6 @@ import {
 import { CaretLeftIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
-// The default: up from the bottom on a phone, in from the right on a wide screen.
 export function Auto() {
   return (
     <Sheet>
@@ -178,7 +177,6 @@ export function WithFooter() {
   );
 }
 
-// A second screen in a sheet: its title moves into the bar, beside a way back.
 export function WithBar() {
   return (
     <Sheet side="bottom">

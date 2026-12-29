@@ -5,7 +5,6 @@ export interface ScrollAreaProps extends Omit<
   BaseScrollArea.Root.Props,
   "className"
 > {
-  /** Which ways it scrolls. */
   orientation?: "vertical" | "both";
   className?: string;
 }

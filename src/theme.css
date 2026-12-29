@@ -40,7 +40,6 @@
   --color-accent: light-dark(#a85412, #f6c16b);
   --color-accent-hover: light-dark(#8f470f, #ffd390);
   --color-accent-border: light-dark(#fcd9c5, #543e1a);
-  /* In light, accent text has to be dark to read on the page, so the fill is a brighter tone. */
   --color-accent-fill: light-dark(#e37215, var(--color-accent));
 
   --color-info: light-dark(#1d6a9c, #69b5e5);

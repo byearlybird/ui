@@ -24,8 +24,7 @@ export interface ListRowProps
 }
 
 /**
- * In a sheet, whose ground is `surface`, set `ground="surface"` so the pressed and current states
- * still show.
+ * In a card or a sheet, set `ground="surface"` so the pressed and current states still show.
  */
 export function ListRow({
   ground,

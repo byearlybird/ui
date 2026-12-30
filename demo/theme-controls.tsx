@@ -14,9 +14,9 @@ import { readThemeCss } from "./theme-css" with { type: "macro" };
 const themes = [
   // The defaults in `src/theme.css`.
   { value: "early-bird", label: "Early Bird", css: null },
-  { value: "gippity", label: "Gippity", css: await readThemeCss("gippity") },
-  { value: "zee", label: "Zee", css: await readThemeCss("zee") },
-  { value: "nada", label: "Nada", css: await readThemeCss("nada") },
+  { value: "gippity", label: "Gippity", css: readThemeCss("gippity") },
+  { value: "zee", label: "Zee", css: readThemeCss("zee") },
+  { value: "nada", label: "Nada", css: readThemeCss("nada") },
 ] as const;
 
 export type Theme = (typeof themes)[number]["value"];

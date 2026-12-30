@@ -8,7 +8,7 @@ const modules = import.meta.glob<Record<string, ComponentType>>(
   },
 );
 
-const storyNames = await readStoryNames();
+const storyNames = readStoryNames();
 
 interface Story {
   name: string;

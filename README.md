@@ -15,8 +15,8 @@ whose text can be selected, leaves it out (see
 
 The theme brings in Tailwind and points Tailwind at the library's classes.
 It is source for the app's own Tailwind build, not precompiled CSS.
-The theme names Karla but does not load it: the app loads its font, and sets
-`--font-sans` if it uses another (see
+The theme names Schibsted Grotesk and Besley but does not load them: the app
+loads its fonts, and sets `--font-sans` and `--font-title` if it uses others (see
 [Theme](docs/theme.md#overriding-tokens)).
 
 ## Development

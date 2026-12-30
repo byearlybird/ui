@@ -65,7 +65,7 @@ export function PaymentsTable() {
                 <Chip tone={statusTones[status]}>{status}</Chip>
               </td>
               <td className="px-3 py-1.5">{email}</td>
-              <td className="px-3 py-1.5 text-end tabular-nums">{amount}</td>
+              <td className="px-3 py-1.5 text-end">{amount}</td>
               <td className="py-1.5 pe-2">
                 <Menu>
                   <MenuTrigger

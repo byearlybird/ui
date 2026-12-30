@@ -6,6 +6,7 @@
   --radius-control: 999px;
   /* The app imports the font: @fontsource-variable/hanken-grotesk */
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-sans);
   --text-display--letter-spacing: -0.035em;
   --text-display--font-weight: 500;
   --text-title: 2rem;

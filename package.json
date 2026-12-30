@@ -48,7 +48,7 @@
     "@fontsource-variable/geist-mono": "^6.0.2",
     "@fontsource-variable/hanken-grotesk": "^6.0.2",
     "@fontsource-variable/ibm-plex-sans": "^6.0.2",
-    "@fontsource-variable/karla": "^6.0.1",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.2",
     "@fontsource/ibm-plex-serif": "^6.0.2",
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",

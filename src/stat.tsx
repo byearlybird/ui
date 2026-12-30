@@ -17,11 +17,9 @@ export function Stat({ label, value, detail, className }: StatProps) {
       )}
     >
       <span className="text-caption text-text-muted">{label}</span>
-      <span className="text-title font-bold tabular-nums">{value}</span>
+      <span className="text-title font-bold">{value}</span>
       {detail !== undefined && (
-        <span className="text-caption text-text-muted tabular-nums">
-          {detail}
-        </span>
+        <span className="text-caption text-text-muted">{detail}</span>
       )}
     </div>
   );

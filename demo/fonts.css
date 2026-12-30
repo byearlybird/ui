@@ -1,9 +1,9 @@
 /* Latin only: the packages' stylesheets bring other alphabets, and the build inlines every file. */
 @font-face {
-  font-family: "Karla Variable";
-  font-weight: 200 800;
+  font-family: "Schibsted Grotesk Variable";
+  font-weight: 400 900;
   font-display: swap;
-  src: url("@fontsource-variable/karla/files/karla-latin-wght-normal.woff2")
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2")
     format("woff2-variations");
 }
 

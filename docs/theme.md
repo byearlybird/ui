@@ -40,14 +40,14 @@ The type scale (`text-display`, `text-title`, `text-heading`, `text-subhead`,
 `text-body`, `text-label`, `text-control`, `text-caption`, `text-micro`) carries
 its own line-height, letter-spacing, and weight, so it needs no companion
 utilities.
-Karla, set on the root as `font-sans`, for all text, and Geist Mono
-(`font-mono`) for code. The theme names both but
-loads neither: the app loads them itself (for example with
-`@fontsource-variable/karla` and `@fontsource-variable/geist-mono`), or sets its
+Schibsted Grotesk, set on the root as `font-sans`, for all text but large
+titles, and Geist Mono (`font-mono`) for code. The theme names them but does not
+load them: the app loads them itself (for example with
+`@fontsource-variable/schibsted-grotesk` and `@fontsource-variable/geist-mono`), or sets its
 own `--font-sans` and `--font-mono`. Unloaded, code falls back to the system's
 monospace face. A screen's large title
 (`page-title`, the title scale in `font-title`) and the welcome wordmark use
-`--font-title`, Karla unless an app sets its own in its `@theme`, as Plates
+`--font-title`, Besley unless an app sets its own in its `@theme`, as Plates
 does with Fraunces. Five radii:
 `rounded-overlay` for sheets and dialogs, `rounded-content` for surfaces such as
 cards and menus, `rounded-detail`

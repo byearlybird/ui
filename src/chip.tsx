@@ -3,7 +3,7 @@ import type { VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithRef } from "react";
 
 const chipVariants = cva(
-  "inline-flex shrink-0 items-center gap-1 rounded-control border px-2 py-0.5 text-caption font-semibold whitespace-nowrap tabular-nums [&>svg]:size-3",
+  "inline-flex shrink-0 items-center gap-1 rounded-control border px-2 py-0.5 text-caption font-semibold whitespace-nowrap [&>svg]:size-3",
   {
     variants: {
       tone: {

@@ -14,7 +14,7 @@
         "@fontsource-variable/geist-mono": "^6.0.2",
         "@fontsource-variable/hanken-grotesk": "^6.0.2",
         "@fontsource-variable/ibm-plex-sans": "^6.0.2",
-        "@fontsource-variable/karla": "^6.0.1",
+        "@fontsource-variable/schibsted-grotesk": "^6.0.2",
         "@fontsource/ibm-plex-serif": "^6.0.2",
         "@types/bun": "^1.5.0",
         "@types/react": "^19.3.4",
@@ -54,7 +54,7 @@
 
     "@fontsource-variable/ibm-plex-sans": ["@fontsource-variable/ibm-plex-sans@6.0.2", "", {}, "sha512-wfWqqQ5O27vEkAUZedy5Nt50RHG07lzC+kM9fKwfjx+CUNEYEfiVmg1/2yFMyRod/EHsZnRn2RFqhFV7qvFgdw=="],
 
-    "@fontsource-variable/karla": ["@fontsource-variable/karla@6.0.1", "", {}, "sha512-ZaXE0rGNeE99x13EhmahZ3RPefCApZ5bWkAJTw9cH40PdjH7hg2B7amZdh+4B9tI1SN0JpOXnpkzn8i3AIE/PA=="],
+    "@fontsource-variable/schibsted-grotesk": ["@fontsource-variable/schibsted-grotesk@6.0.2", "", {}, "sha512-5KmO9us4Dx7dEb8pBHOodRlphFLa+ga3XvfWsK7JgPV7FzKcnSv3lshrwUg2Oa/p3mSuEo76ik1bVyijwjYuIg=="],
 
     "@fontsource/ibm-plex-serif": ["@fontsource/ibm-plex-serif@6.0.2", "", {}, "sha512-TO/+P3hZlgLtqGQvyUfKZYUxZ2/6Okbz+gH8CRYQF2iNbDGrmqvaMLlag/fzXA0XDgJCODgTU/VHK/lVaiW/2Q=="],
 

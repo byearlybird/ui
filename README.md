@@ -71,6 +71,18 @@ export function Intents() {
 - Show states side by side rather than behind controls -- a story is a
   fixed arrangement, so put the disabled and invalid cases on the page.
 
+## Deploying the demo
+
+The demo is a static Website service on Railway, in the `ui` project. To deploy
+the working directory:
+
+```bash
+railway up --website
+```
+
+Railway can't detect the output of Bun's bundler, so the service sets
+`RAILPACK_SPA_OUTPUT_DIR=out`.
+
 ## Releasing
 
 Merging a version bump to `main` publishes it. Bump the version in a pull

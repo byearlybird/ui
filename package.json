@@ -7,6 +7,7 @@
     "url": "git+https://github.com/byearlybird/ui.git"
   },
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "files": [
     "dist",
     "!dist/**/*.aot.ts"
@@ -28,7 +29,7 @@
   "scripts": {
     "dev": "bun --hot demo/server.ts",
     "build": "bun build.ts",
-    "prepare": "git config core.hooksPath .githooks",
+    "prepare": "git config core.hooksPath .githooks || true",
     "prepack": "bun run build",
     "typecheck": "bun check"
   },

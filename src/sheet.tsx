@@ -73,7 +73,7 @@ export const SheetTrigger = BaseDrawer.Trigger;
 // animations before it unmounts it, so while the scroller slides away the popup runs a transition
 // of the same length (both `duration-450`) that changes nothing to the eye. A sheet dragged off the
 // screen has no slide left to show, and `data-closed-by` drops the wait.
-// https://github.com/mui/base-ui/blob/v1.7.0/packages/react/src/internals/useAnimationsFinished.ts
+// https://github.com/mui/base-ui/blob/v1.10.0/packages/react/src/internals/useAnimationsFinished.ts
 //
 // `height: auto` can't be transitioned (even `interpolate-size` only animates between `auto` and a
 // length, not auto to auto), so `observeContentHeight` measures the height the sheet would take and

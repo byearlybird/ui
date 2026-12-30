@@ -1,0 +1,50 @@
+:root[data-theme="gippity"] {
+  --radius-overlay: 28px;
+  --radius-content: 20px;
+  --radius-detail: 6px;
+  --radius-field: 1.5rem;
+  --radius-control: 999px;
+  /* The app imports the font: @fontsource-variable/hanken-grotesk */
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+  --text-title: 2rem;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 500;
+  --text-heading--font-weight: 500;
+  --text-subhead--letter-spacing: -0.01em;
+  --text-label: 0.875rem;
+  --text-label--letter-spacing: 0em;
+  --text-caption: 0.8125rem;
+  --text-caption--letter-spacing: 0em;
+  --text-micro--letter-spacing: 0em;
+  /* Wide and faint, a glow more than a shadow. */
+  --shadow-float: 0 8px 32px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
+  --shadow-lifted: 0 16px 56px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6));
+  --color-bg: light-dark(#ffffff, #181818);
+  --color-surface: light-dark(#ffffff, #212121);
+  --color-surface-hover: light-dark(#f3f3f3, #303030);
+  --color-fill-disabled: light-dark(#f3f3f3, #2a2a2a);
+  --color-border: light-dark(#ededed, #303030);
+  --color-border-strong: light-dark(#c4c4c4, #5a5a5a);
+  --color-text: light-dark(#0d0d0d, #f3f3f3);
+  --color-text-muted: light-dark(#5d5d5d, #afafaf);
+  --color-text-disabled: light-dark(#b0b0b0, #676767);
+  --color-text-placeholder: light-dark(#6e6e6e, #9b9b9b);
+  --color-on-fill: light-dark(#ffffff, #0d0d0d);
+  --color-action: light-dark(#181818, #ffffff);
+  --color-action-hover: light-dark(#3a3a3a, #dedede);
+  --color-accent: light-dark(#0b62c4, #7ab8ff);
+  --color-accent-hover: light-dark(#094f9f, #a3cdff);
+  --color-accent-border: light-dark(#cfe3fb, #26456b);
+  --color-accent-fill: light-dark(#2f7df6, #4c9bff);
+  --color-info: light-dark(#0b62c4, #7ab8ff);
+  --color-info-hover: light-dark(#094f9f, #a3cdff);
+  --color-info-border: light-dark(#bcd7f7, #26456b);
+  --color-danger: light-dark(#c0282d, #ff7a78);
+  --color-danger-hover: light-dark(#a02025, #ff9c9a);
+  --color-danger-border: light-dark(#f3c3c4, #6b2c2c);
+  --color-success: light-dark(#1d7a37, #6fd08a);
+  --color-success-hover: light-dark(#17632c, #93dea8);
+  --color-success-border: light-dark(#bfe3c8, #2a5a37);
+}

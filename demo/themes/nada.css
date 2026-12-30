@@ -1,0 +1,51 @@
+:root[data-theme="nada"] {
+  --radius-overlay: 10px;
+  --radius-content: 8px;
+  --radius-detail: 4px;
+  --radius-field: 6px;
+  --radius-control: 6px;
+  --radius-toggle: 999px;
+  /* The app imports the fonts: @fontsource-variable/geist-mono and @fontsource-variable/besley */
+  --font-sans: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-title: "Besley Variable", ui-serif, Georgia, serif;
+  --text-title--font-weight: 400;
+  --text-title--letter-spacing: -0.045em;
+  /* A monospace face runs wide, so the text sizes step down. Body stays at 1rem for iOS. */
+  --text-heading: 1.125rem;
+  --text-heading--font-weight: 500;
+  --text-subhead: 1rem;
+  --text-subhead--font-weight: 500;
+  --text-label--letter-spacing: -0.01em;
+  --text-control: 0.8125rem;
+  --text-control--font-weight: 400;
+  --text-caption--letter-spacing: 0em;
+  --text-micro--letter-spacing: 0em;
+  /* Panels part from the ground by tone, so the hairlines all but vanish. */
+  --color-bg: light-dark(#e2e2e2, #000000);
+  --color-surface: light-dark(#f1f1f1, #161616);
+  --color-surface-hover: light-dark(#e9e9e9, #242424);
+  --color-fill-disabled: light-dark(#e6e6e6, #1c1c1c);
+  --color-border: light-dark(#dadada, #242424);
+  --color-border-strong: light-dark(#a3a3a3, #555555);
+  --color-text: light-dark(#0a0a0a, #f1f1f1);
+  --color-text-muted: light-dark(#555555, #a3a3a3);
+  --color-text-disabled: light-dark(#9a9a9a, #5e5e5e);
+  --color-text-placeholder: light-dark(#636363, #8c8c8c);
+  --color-on-fill: light-dark(#ffffff, #000000);
+  --color-action: light-dark(#000000, #f1f1f1);
+  --color-action-hover: light-dark(#2b2b2b, #ffffff);
+  /* Accent text is ink, as a red one would make a focused field look invalid. Red is the fill. */
+  --color-accent: light-dark(#0a0a0a, #f1f1f1);
+  --color-accent-hover: light-dark(#404040, #ffffff);
+  --color-accent-border: light-dark(#f5c943, #6e5512);
+  --color-accent-fill: light-dark(#d01c1f, #f0383b);
+  --color-info: light-dark(#235a83, #8ab8dc);
+  --color-info-hover: light-dark(#1b4a6d, #a6cae6);
+  --color-info-border: light-dark(#a9c0d2, #2c4a60);
+  --color-danger: light-dark(#b8181b, #ff5a5c);
+  --color-danger-hover: light-dark(#9c1417, #ff7a7c);
+  --color-danger-border: light-dark(#dba5a6, #6b2324);
+  --color-success: light-dark(#1f6632, #7ccf8f);
+  --color-success-hover: light-dark(#195428, #98dba7);
+  --color-success-border: light-dark(#a3c4ab, #2c5637);
+}

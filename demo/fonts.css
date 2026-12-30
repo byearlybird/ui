@@ -16,17 +16,25 @@
 }
 
 @font-face {
-  font-family: "Inter Variable";
+  font-family: "Geist Mono Variable";
   font-weight: 100 900;
   font-display: swap;
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
     format("woff2-variations");
 }
 
 @font-face {
-  font-family: "Oxanium Variable";
-  font-weight: 200 800;
+  font-family: "Besley Variable";
+  font-weight: 400 900;
   font-display: swap;
-  src: url("@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2")
+  src: url("@fontsource-variable/besley/files/besley-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Hanken Grotesk Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2")
     format("woff2-variations");
 }

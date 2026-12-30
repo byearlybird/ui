@@ -24,12 +24,8 @@ const cardVariants = cva(
   },
 );
 
-export interface CardProps
-  extends
-    Omit<useRender.ComponentProps<"div">, "className">,
-    VariantProps<typeof cardVariants> {
-  className?: string;
-}
+export type CardProps = useRender.ComponentProps<"div"> &
+  VariantProps<typeof cardVariants>;
 
 export function Card({
   className,

@@ -17,12 +17,8 @@ const chipVariants = cva(
   },
 );
 
-export interface ChipProps
-  extends
-    Omit<ComponentPropsWithRef<"span">, "className">,
-    VariantProps<typeof chipVariants> {
-  className?: string;
-}
+export type ChipProps = ComponentPropsWithRef<"span"> &
+  VariantProps<typeof chipVariants>;
 
 export function Chip({ className, tone, ...props }: ChipProps) {
   return <span {...props} className={chipVariants({ tone, className })} />;

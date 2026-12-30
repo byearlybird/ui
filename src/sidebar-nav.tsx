@@ -31,12 +31,8 @@ export function SidebarNav({
   });
 }
 
-export interface SidebarNavItemProps extends Omit<
-  useRender.ComponentProps<"a">,
-  "className"
-> {
+export interface SidebarNavItemProps extends useRender.ComponentProps<"a"> {
   active?: boolean;
-  className?: string;
 }
 
 export function SidebarNavItem({

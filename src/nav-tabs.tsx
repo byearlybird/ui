@@ -36,13 +36,9 @@ const navTabsItemVariants = cva(
   },
 );
 
-export interface NavTabsProps extends Omit<
-  ComponentPropsWithRef<"nav">,
-  "className"
-> {
+export interface NavTabsProps extends ComponentPropsWithRef<"nav"> {
   /** `underline` for a page's main sections, `pill` for a choice within one. */
   variant?: Variant;
-  className?: string;
 }
 
 /**
@@ -79,12 +75,8 @@ export function NavTabs({
   return <VariantContext value={variant}>{nav}</VariantContext>;
 }
 
-export interface NavTabsItemProps extends Omit<
-  useRender.ComponentProps<"a">,
-  "className"
-> {
+export interface NavTabsItemProps extends useRender.ComponentProps<"a"> {
   active?: boolean;
-  className?: string;
 }
 
 export function NavTabsItem({

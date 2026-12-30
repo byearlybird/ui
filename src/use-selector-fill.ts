@@ -22,6 +22,8 @@ interface FillMotion {
   frameId: number | null;
 }
 
+type Travel = "slide" | "jump";
+
 export interface SelectorFill {
   /** Must be positioned: offsets count from it. */
   containerRef: RefObject<HTMLElement | null>;
@@ -61,21 +63,21 @@ export function useSelectorFill(
     const container = containerRef.current;
     const fillMotion = motion.current;
     if (!container) return;
-    const settle = (animate: boolean) => {
+    const settle = (travel: Travel) => {
       if (held.current) return;
       settleOnCurrent(
         container,
         fillRef.current,
         fillMotion,
         currentSelector,
-        animate,
+        travel,
       );
     };
-    const resizes = new ResizeObserver(() => settle(false));
+    const resizes = new ResizeObserver(() => settle("jump"));
     resizes.observe(container);
     // An item can become current without the container rendering, as when a
     // radio group checks a segment from the keyboard.
-    const marks = new MutationObserver(() => settle(true));
+    const marks = new MutationObserver(() => settle("slide"));
     marks.observe(container, {
       subtree: true,
       attributeFilter: ["aria-current", "aria-checked", "data-checked"],
@@ -94,7 +96,7 @@ export function useSelectorFill(
     fillRef,
     moveTo(item, xPx) {
       if (fillRef.current)
-        moveFill(fillRef.current, motion.current, item, xPx, true);
+        moveFill(fillRef.current, motion.current, item, xPx, "slide");
     },
     hold() {
       held.current = true;
@@ -120,7 +122,7 @@ function settleOnCurrent(
   fill: HTMLElement | null,
   motion: FillMotion,
   currentSelector: string,
-  animate = true,
+  travel: Travel = "slide",
 ) {
   if (!container || !fill) return;
   const current = container.querySelector<HTMLElement>(currentSelector);
@@ -130,7 +132,13 @@ function settleOnCurrent(
   }
   const wasShowing = !fill.hidden;
   fill.hidden = false;
-  moveFill(fill, motion, current, current.offsetLeft, animate && wasShowing);
+  moveFill(
+    fill,
+    motion,
+    current,
+    current.offsetLeft,
+    wasShowing ? travel : "jump",
+  );
 }
 
 function moveFill(
@@ -138,19 +146,19 @@ function moveFill(
   motion: FillMotion,
   item: HTMLElement,
   xPx: number,
-  animate: boolean,
+  travel: Travel,
 ) {
   fill.style.width = `${item.offsetWidth}px`;
   fill.style.height = `${item.offsetHeight}px`;
   motion.x.targetPx = xPx;
   motion.y.targetPx = item.offsetTop;
   if (motion.frameId !== null) return;
-  const moving = !isAtRest(motion.x) || !isAtRest(motion.y);
-  if (
-    moving &&
-    animate &&
-    !matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  const isMoving = !isAtRest(motion.x) || !isAtRest(motion.y);
+  const shouldSlide =
+    travel === "slide" &&
+    isMoving &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (shouldSlide) {
     motion.lastFrameMs = performance.now();
     motion.frameId = requestAnimationFrame((nowMs) =>
       stepFill(fill, motion, nowMs),

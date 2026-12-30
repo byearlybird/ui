@@ -4,7 +4,7 @@
   html,
   body,
   #root {
-    /* The window is the app frame. WebKit bounces the document whatever
+    /* WebKit bounces the document whatever
        overscroll-behavior says, so the document is never scrollable at all:
        every view owns its own scrolling regions. */
     height: 100%;

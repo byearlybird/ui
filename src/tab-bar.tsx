@@ -39,12 +39,8 @@ export function TabBar({ className, children, ref, ...props }: TabBarProps) {
   });
 }
 
-export interface TabBarItemProps extends Omit<
-  useRender.ComponentProps<"a">,
-  "className"
-> {
+export interface TabBarItemProps extends useRender.ComponentProps<"a"> {
   active?: boolean;
-  className?: string;
 }
 
 export function TabBarItem({

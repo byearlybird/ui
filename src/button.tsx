@@ -60,12 +60,8 @@ export function Button({
   );
 }
 
-export interface ButtonLinkProps
-  extends
-    Omit<useRender.ComponentProps<"a">, "className">,
-    VariantProps<typeof buttonVariants> {
-  className?: string;
-}
+export type ButtonLinkProps = useRender.ComponentProps<"a"> &
+  VariantProps<typeof buttonVariants>;
 
 /**
  * A link that looks like a `Button`, for going somewhere rather than doing something. A `Button`

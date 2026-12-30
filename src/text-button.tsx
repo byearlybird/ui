@@ -17,12 +17,8 @@ const textButtonVariants = cva(
   },
 );
 
-export interface TextButtonProps
-  extends
-    Omit<ComponentPropsWithRef<"button">, "className">,
-    VariantProps<typeof textButtonVariants> {
-  className?: string;
-}
+export type TextButtonProps = ComponentPropsWithRef<"button"> &
+  VariantProps<typeof textButtonVariants>;
 
 export function TextButton({
   className,

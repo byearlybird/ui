@@ -16,12 +16,8 @@ const listRowVariants = cva(
   },
 );
 
-export interface ListRowProps
-  extends
-    Omit<useRender.ComponentProps<"a">, "className">,
-    VariantProps<typeof listRowVariants> {
-  className?: string;
-}
+export type ListRowProps = useRender.ComponentProps<"a"> &
+  VariantProps<typeof listRowVariants>;
 
 /**
  * In a card or a sheet, set `ground="surface"` so the pressed and current states still show.
@@ -41,23 +37,13 @@ export function ListRow({
   });
 }
 
-export interface ListRowLeadingProps extends Omit<
-  ComponentPropsWithRef<"span">,
-  "className"
-> {
-  className?: string;
-}
+export type ListRowLeadingProps = ComponentPropsWithRef<"span">;
 
 export function ListRowLeading({ className, ...props }: ListRowLeadingProps) {
   return <span {...props} className={cx("shrink-0", className)} />;
 }
 
-export interface ListRowContentProps extends Omit<
-  ComponentPropsWithRef<"span">,
-  "className"
-> {
-  className?: string;
-}
+export type ListRowContentProps = ComponentPropsWithRef<"span">;
 
 /** Holds the row's text and draws the line under it, which starts after a `ListRowLeading`. */
 export function ListRowContent({ className, ...props }: ListRowContentProps) {
@@ -72,12 +58,7 @@ export function ListRowContent({ className, ...props }: ListRowContentProps) {
   );
 }
 
-export interface ListRowTitleProps extends Omit<
-  ComponentPropsWithRef<"span">,
-  "className"
-> {
-  className?: string;
-}
+export type ListRowTitleProps = ComponentPropsWithRef<"span">;
 
 export function ListRowTitle({ className, ...props }: ListRowTitleProps) {
   return (
@@ -88,12 +69,7 @@ export function ListRowTitle({ className, ...props }: ListRowTitleProps) {
   );
 }
 
-export interface ListRowMetaProps extends Omit<
-  ComponentPropsWithRef<"span">,
-  "className"
-> {
-  className?: string;
-}
+export type ListRowMetaProps = ComponentPropsWithRef<"span">;
 
 export function ListRowMeta({ className, ...props }: ListRowMetaProps) {
   return (
@@ -111,12 +87,8 @@ const listRowDetailVariants = cva("text-text-muted", {
   defaultVariants: { lines: 1 },
 });
 
-export interface ListRowDetailProps
-  extends
-    Omit<ComponentPropsWithRef<"span">, "className">,
-    VariantProps<typeof listRowDetailVariants> {
-  className?: string;
-}
+export type ListRowDetailProps = ComponentPropsWithRef<"span"> &
+  VariantProps<typeof listRowDetailVariants>;
 
 export function ListRowDetail({
   lines,

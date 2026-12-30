@@ -3,26 +3,26 @@ import { cx } from "class-variance-authority";
 import { createContext, use, useMemo } from "react";
 import type { ReactNode } from "react";
 
-interface SliderScale {
+interface SliderRange {
   min: number;
   max: number;
   step: number;
 }
 
-const SliderContext = createContext<SliderScale | null>(null);
+const SliderContext = createContext<SliderRange | null>(null);
 
-function useSliderScale(): SliderScale {
-  const scale = use(SliderContext);
-  if (!scale)
+function useSliderRange(): SliderRange {
+  const range = use(SliderContext);
+  if (!range)
     throw new Error(
       "SliderBand and SliderScale must be rendered inside a Slider",
     );
-  return scale;
+  return range;
 }
 
 // The thumb's centre travels the whole control (`thumbAlignment` center), so a value sits at the
 // same percentage on the track, the band and the scale.
-function percentOf({ min, max }: SliderScale, value: number): number {
+function percentOf({ min, max }: SliderRange, value: number): number {
   return ((value - min) / (max - min)) * 100;
 }
 
@@ -53,10 +53,10 @@ export function Slider({
   children,
   ...props
 }: SliderProps) {
-  const scale = useMemo(() => ({ min, max, step }), [min, max, step]);
+  const range = useMemo(() => ({ min, max, step }), [min, max, step]);
 
   return (
-    <SliderContext value={scale}>
+    <SliderContext value={range}>
       <BaseSlider.Root
         {...props}
         min={min}
@@ -93,9 +93,9 @@ export interface SliderBandProps {
 
 /** Shades the stretch of the track from one value to another, such as a target range. */
 export function SliderBand({ from, to }: SliderBandProps) {
-  const scale = useSliderScale();
-  const start = percentOf(scale, from);
-  const end = percentOf(scale, to);
+  const range = useSliderRange();
+  const start = percentOf(range, from);
+  const end = percentOf(range, to);
 
   return (
     <span
@@ -115,11 +115,11 @@ export function SliderBand({ from, to }: SliderBandProps) {
  * control, so pressing one moves the thumb there.
  */
 export function SliderScale() {
-  const scale = useSliderScale();
-  const stepCount = Math.round((scale.max - scale.min) / scale.step);
+  const range = useSliderRange();
+  const stepCount = Math.round((range.max - range.min) / range.step);
   const steps = Array.from(
     { length: stepCount + 1 },
-    (_, index) => scale.min + index * scale.step,
+    (_, index) => range.min + index * range.step,
   );
 
   return (
@@ -132,7 +132,7 @@ export function SliderScale() {
         <span
           key={step}
           className="absolute -translate-x-1/2"
-          style={{ left: `${percentOf(scale, step)}%` }}
+          style={{ left: `${percentOf(range, step)}%` }}
         >
           {step}
         </span>

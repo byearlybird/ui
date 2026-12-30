@@ -293,7 +293,7 @@
   }
 }
 
-/* Kept apart from `text-title`, which also sets figures that stay in Karla. */
+/* Separate from `text-title`, which also sets figures, and those take `font-sans`. */
 @utility page-title {
   @apply font-title text-title;
 }

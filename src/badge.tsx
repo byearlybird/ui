@@ -1,12 +1,7 @@
 import { useRender } from "@base-ui/react/use-render";
 import { cx } from "class-variance-authority";
 
-export interface BadgeProps extends Omit<
-  useRender.ComponentProps<"span">,
-  "className"
-> {
-  className?: string;
-}
+export type BadgeProps = useRender.ComponentProps<"span">;
 
 export function Badge({ className, ref, render, ...props }: BadgeProps) {
   return useRender({

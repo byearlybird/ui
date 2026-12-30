@@ -64,10 +64,10 @@ export function SearchPalette<Item>({
         <DialogBackdrop />
         <BaseDialog.Popup
           aria-label={label}
-          // It fades and slides but never scales: text shimmers while it is scaled.
           // Named outright: opened by touch, a dialog would move focus to its popup to keep
           // the keyboard down, and here the keyboard is the point.
           initialFocus={inputRef}
+          // Fades and slides but never scales: text shimmers while it is scaled.
           className="fixed top-[max(calc(var(--safe-top,0px)+0.75rem),12dvh)] left-1/2 max-md:top-[max(calc(var(--safe-top,0px)+0.75rem),7dvh)] z-60 flex max-h-[min(32rem,calc(100dvh-var(--safe-top,0px)-1.5rem))] w-[min(40rem,calc(100vw-1.5rem))] -translate-x-1/2 flex-col overflow-hidden rounded-field border border-vellum-edge bg-vellum-opaque text-text shadow-float outline-none transition-[opacity,translate] duration-250 ease-sheet data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-in data-starting-style:-translate-y-3 data-starting-style:opacity-0 motion-reduce:transition-none"
         >
           <Autocomplete.Root

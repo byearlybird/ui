@@ -1,11 +1,9 @@
 import { useSyncExternalStore } from "react";
 
 // Tailwind's `lg` breakpoint, so markup styled with `lg:` agrees with the layout
-// chosen here. Made on first use, since tests import this package without a window.
-let desktopQuery: MediaQueryList | undefined;
+// chosen here. Not made on import, since tests import this package without a window.
 function getDesktopQuery(): MediaQueryList {
-  desktopQuery ??= window.matchMedia("(min-width: 64rem)");
-  return desktopQuery;
+  return window.matchMedia("(min-width: 64rem)");
 }
 
 function subscribe(onChange: () => void) {

@@ -41,8 +41,8 @@ export interface SheetProps extends Omit<
 
 export function Sheet({ side = "auto", ...props }: SheetProps) {
   const isDesktop = useIsDesktop();
-  const placed: PlacedSide =
-    side === "auto" ? (isDesktop ? "right" : "bottom") : side;
+  const autoSide = isDesktop ? "right" : "bottom";
+  const placed: PlacedSide = side === "auto" ? autoSide : side;
   const actionsRef = useRef<BaseDrawer.Root.Actions>(null);
   const context = useMemo(() => ({ side: placed, actionsRef }), [placed]);
 
@@ -246,6 +246,7 @@ export function SheetPopup({
   const popup = (
     <BaseDrawer.Popup
       {...props}
+      data-slot="sheet-popup"
       className={sheetPopupVariants({ side, size, className })}
     >
       {/* In the popup's top padding, outside the scrolling area: content
@@ -348,8 +349,7 @@ export function SheetPopup({
 // Reflect's open-source app moves its drawers the same way:
 // https://github.com/team-reflect/reflect-open (apps/web/src/mobile/scroll-drawer.tsx).
 //
-// Its own component so that it mounts with the portal: the scroller is set up once, as it appears,
-// and not again when the content re-renders.
+// Its own component so that its effect runs when the portal mounts, once the scroller exists.
 function BottomSheetScroller({ children }: { children: ReactNode }) {
   const { actionsRef } = useSheetContext();
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -385,14 +385,14 @@ function BottomSheetScroller({ children }: { children: ReactNode }) {
 }
 
 function setUpBottomSheetScroller(scroller: HTMLDivElement, close: () => void) {
-  const popup = scroller.querySelector<HTMLElement>("[role=dialog]");
-  if (!popup) return;
+  const popup = scroller.querySelector<HTMLElement>("[data-slot=sheet-popup]");
+  if (!popup) throw new Error("BottomSheetScroller found no sheet popup");
 
   // `--sheet-height` is how far the opening and closing slides travel:
   // the sheet's own height, so a short sheet doesn't spend most of the slide
   // off the screen. Content that grows, or a rotation, moves the open snap
-  // point; the scroll is pinned to it here, as Reflect's is, rather than left
-  // to the browser to snap again.
+  // point; the scroll is pinned to it here, rather than left to the browser
+  // to snap again.
   const pinOpen = () => {
     scroller.style.setProperty("--sheet-height", `${popup.offsetHeight}px`);
     scroller.scrollTop = scroller.scrollHeight;
@@ -420,8 +420,8 @@ function setUpBottomSheetScroller(scroller: HTMLDivElement, close: () => void) {
   };
 }
 
-// The space above the content is read rather than assumed, since it depends on the side and on the
-// bar.
+// Paddings and borders are read rather than assumed: `sheetPopupVariants` sets the paddings, and a
+// theme can change the border.
 function observeContentHeight(content: HTMLDivElement) {
   const scroller = content.parentElement;
   const popup = scroller?.parentElement;

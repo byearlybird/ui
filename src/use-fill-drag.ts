@@ -1,5 +1,11 @@
 import { useRef } from "react";
-import type { DragEvent, MouseEvent, PointerEvent, TouchEvent } from "react";
+import type {
+  DOMAttributes,
+  DragEvent,
+  MouseEvent,
+  PointerEvent,
+  TouchEvent,
+} from "react";
 import type { SelectorFill } from "./use-selector-fill";
 
 type FillControls = Pick<SelectorFill, "moveTo" | "hold" | "release">;
@@ -19,10 +25,22 @@ export interface FillDragOptions {
   isCurrent: (item: HTMLElement) => boolean;
 }
 
+type FillDragHandlers = Pick<
+  DOMAttributes<HTMLElement>,
+  | "onPointerDown"
+  | "onPointerMove"
+  | "onPointerUp"
+  | "onPointerCancel"
+  | "onClickCapture"
+  | "onTouchEnd"
+  | "onKeyDown"
+  | "onDragStart"
+>;
+
 export function useFillDrag(
   fill: FillControls,
   { itemSlot, isCurrent }: FillDragOptions,
-) {
+): FillDragHandlers {
   const drag = useRef<Drag>({ kind: "idle" });
   // Disabled items are passed over, so the fill can't come to rest on one
   // that ignores the click.
@@ -42,8 +60,7 @@ export function useFillDrag(
   return {
     onPointerDown(event: PointerEvent<HTMLElement>) {
       if (!event.isPrimary || event.button !== 0) return;
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-        return;
+      if (hasModifierKey(event)) return;
       const container = event.currentTarget;
       const items = itemsOf(container);
       if (items.length === 0) return;
@@ -115,14 +132,10 @@ export function useFillDrag(
       event.stopPropagation();
     },
 
-    // A tap's click is aimed at whatever is under the finger once the press
-    // ends -- after our own `click()` has re-rendered. If that moved the
-    // layout (a bottom sheet shrinking, say), it can land outside the
-    // container, where `onClickCapture` can't swallow it and a sheet reads it
-    // as a press outside and closes. Cancelling the touchend stops that click,
-    // so `onClickCapture` won't see one to swallow and the press ends here. A
-    // touchend the browser won't let us cancel still sends its click, so the
-    // drag stays released for `onClickCapture` to catch.
+    // The browser aims a tap's click after our own `click()` has re-rendered,
+    // so it may land outside the container and close a sheet. Cancelling the
+    // touchend stops it. A touchend that can't be cancelled leaves the drag
+    // released, for `onClickCapture` to swallow the click.
     onTouchEnd(event: TouchEvent<HTMLElement>) {
       if (drag.current.kind !== "released" || !event.cancelable) return;
       event.preventDefault();
@@ -138,6 +151,10 @@ export function useFillDrag(
       event.preventDefault();
     },
   };
+}
+
+function hasModifierKey(event: PointerEvent<HTMLElement>): boolean {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 }
 
 function nearestItem(items: HTMLElement[], xPx: number): HTMLElement {

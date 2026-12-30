@@ -4,6 +4,7 @@
 @import "../src/app.css";
 @import "./themes/gippity.css";
 @import "./themes/nada.css";
+@import "./themes/starling.css";
 @import "./themes/zee.css";
 
 /* Not an inline style: the fallback for `light-dark()` reads only stylesheets (docs/theme.md). */

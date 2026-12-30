@@ -14,6 +14,7 @@ import { readThemeCss } from "./theme-css" with { type: "macro" };
 const themes = [
   // The defaults in `src/theme.css`.
   { value: "early-bird", label: "Early Bird", css: null },
+  { value: "starling", label: "Starling", css: readThemeCss("starling") },
   { value: "gippity", label: "Gippity", css: readThemeCss("gippity") },
   { value: "zee", label: "Zee", css: readThemeCss("zee") },
   { value: "nada", label: "Nada", css: readThemeCss("nada") },

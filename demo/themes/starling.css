@@ -1,0 +1,39 @@
+/* From a photo of a starling: midnight and teal plumage, violet throat, yellow beak, cream flecks,
+   brown feather edges, coral legs, and the moss behind it. */
+:root[data-theme="starling"] {
+  /* Pale haze by day, plumage by night. */
+  --color-bg: light-dark(#e8ebf0, #0b1424);
+  --color-scrim: light-dark(#2e2d51, #02040b);
+  --color-surface: light-dark(#fbfaf8, #131f33);
+  --color-surface-hover: light-dark(#e2e6ed, #1f2e46);
+  --color-fill-disabled: light-dark(#e2e6ed, #131f33);
+  --color-border: light-dark(#d5d9e1, #26354d);
+  /* Feather edges. */
+  --color-border-strong: light-dark(#b09c86, #7a6a5c);
+  /* Cream flecks on the night side, bark on the day side. */
+  --color-text: light-dark(#0f1b32, #f5ecdf);
+  --color-text-muted: light-dark(#5e4f4c, #b8aca2);
+  --color-text-disabled: light-dark(#a3999a, #665f66);
+  --color-on-fill: light-dark(#fbfaf8, #0b1424);
+  /* The sheen: teal turns violet as the pointer moves over it. */
+  --color-action: light-dark(#1b5471, #f0e0c6);
+  --color-action-hover: light-dark(#4f4683, #cbbff2);
+  /* Beak. */
+  --color-accent: light-dark(#7a5200, #f9d01f);
+  --color-accent-hover: light-dark(#5f3f00, #fbdc55);
+  --color-accent-border: light-dark(#fae48c, #5e4c0c);
+  --color-accent-fill: #f9d01f;
+  --color-on-accent: #0f1b32;
+  /* Throat. */
+  --color-info: light-dark(#4f4683, #b0a3ea);
+  --color-info-hover: light-dark(#3f376c, #c6bcf2);
+  --color-info-border: light-dark(#cbc5e6, #433c6e);
+  /* Legs. */
+  --color-danger: light-dark(#a83a48, #ee7d88);
+  --color-danger-hover: light-dark(#8f2f3c, #f398a1);
+  --color-danger-border: light-dark(#e6bcc2, #68323c);
+  /* Moss. */
+  --color-success: light-dark(#476321, #a3c96a);
+  --color-success-hover: light-dark(#394f1a, #b8d888);
+  --color-success-border: light-dark(#c5d4aa, #42592a);
+}

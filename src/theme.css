@@ -24,13 +24,13 @@
      large text. A light yellow can't do either, so the default light accent is
      tangerine. */
   --color-*: initial;
-  --color-bg: light-dark(#faf9f5, #0b0a09);
+  --color-bg: light-dark(#fcfcfb, #141413);
   --color-scrim: light-dark(#464340, #000000);
-  --color-surface: light-dark(#ffffff, #181715);
-  --color-surface-hover: light-dark(#f1efea, #23211f);
-  --color-border: light-dark(#e9e7e1, #282624);
-  --color-border-strong: light-dark(#c6c3bc, #43403c);
-  --color-text-disabled: light-dark(#b6b3ac, #55524e);
+  --color-surface: light-dark(#ffffff, #1e1e1c);
+  --color-surface-hover: light-dark(#f4f3f1, #2a2a28);
+  --color-border: light-dark(#eae9e6, #2d2d2b);
+  --color-border-strong: light-dark(#c6c4bf, #4a4946);
+  --color-text-disabled: light-dark(#b6b3ac, #5e5d59);
   --color-text-muted: light-dark(#69665f, #9c9993);
   --color-text: light-dark(#141413, #faf9f5);
 
@@ -54,8 +54,8 @@
   --color-success-hover: light-dark(#186a2d, #7bef90);
   --color-success-border: light-dark(#bde2c6, #266432);
 
-  --color-on-fill: light-dark(#faf9f5, #0b0a09);
-  --color-fill-disabled: light-dark(#f1efea, #181715);
+  --color-on-fill: light-dark(#fcfcfb, #141413);
+  --color-fill-disabled: light-dark(#f4f3f1, #1e1e1c);
 
   --color-vellum-edge: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
   --color-lift-shade: light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.6));

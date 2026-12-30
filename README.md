@@ -73,15 +73,22 @@ export function Intents() {
 
 ## Deploying the demo
 
-The demo is a static Website service on Railway, in the `ui` project. To deploy
-the working directory:
+The demo is a static [Website](https://docs.railway.com/websites) on Railway, in
+the `ui` project. A push to `main` deploys once the Check workflow passes.
 
-```bash
-railway up --website
-```
+`.railway/railway.ts` declares the project. Pushing doesn't apply a change to it;
+the [Railway CLI](https://docs.railway.com/infrastructure-as-code) does, with
+`railway config plan`, then `railway config apply`. A custom domain is added in
+Railway, not in `railway.ts`.
 
-Railway can't detect the output of Bun's bundler, so the service sets
-`RAILPACK_SPA_OUTPUT_DIR=out`.
+To add an environment, such as `stage`:
+
+1. Run `railway environment new stage --duplicate production`, which also
+   copies what `railway.ts` can't declare, then `railway environment stage` to
+   link it.
+2. Plan and apply.
+3. Generate a domain for `ui` in Railway, if it has none.
+4. Run `railway environment production` to link production again.
 
 ## Releasing
 

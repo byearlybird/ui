@@ -21,10 +21,11 @@ here rather than reaching for a raw value at a usage site.
 | Group  | Tokens                                                                   |
 | ------ | ------------------------------------------------------------------------ |
 | Ground | `bg`, `surface`, `surface-hover`, `border`, `border-strong`, `scrim`     |
-| Text   | `text`, `text-muted`, `text-disabled`, `text-placeholder`, `on-fill`     |
-| Action | `action`, `action-hover`, `fill-disabled`, `focus-ring`                  |
+| Text   | `text`, `text-muted`, `text-disabled`, `text-placeholder`                |
+| Action | `action`, `action-hover`, `action-mark`, `fill-disabled`, `focus-ring`   |
 | Status | `accent`, `info`, `danger`, `success` — each with `-hover` and `-border` |
-| Fill   | `accent-fill`                                                            |
+| Fill   | `accent-fill`, `danger-fill`                                             |
+| On     | `on-fill`, `on-action`, `on-accent`, `on-danger`                         |
 | Layer  | `vellum`, `vellum-flush`, `vellum-opaque`, `vellum-edge`                 |
 
 Every color is one `light-dark(light, dark)` value, so a token has both modes
@@ -32,6 +33,15 @@ in one place. No light accent reads both as text on the
 page and as a fill under `on-fill`, so fill with `accent-fill`, never `accent`.
 In light mode that fill reaches only 3:1 under `on-fill`, enough for icons and
 large text but not small text.
+
+Put `on-action`, `on-accent` and `on-danger` on their own fills. Each is `on-fill`
+unless an app sets it, which it should do when its fills can't share one tone: a
+bright yellow action needs ink where a red danger needs paper.
+
+Two more follow another token until an app sets them. `action-mark` is `action`
+as a bare shape, such as a radio's dot or a slider's thumb, and has to stand out
+from the page by itself. `danger-fill` is `danger` as a fill, with `danger-hover`
+as its hover.
 
 `text-placeholder` is `text-disabled` unless an app sets it, which it should do
 if its placeholders have to be easy to read.

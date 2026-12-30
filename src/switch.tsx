@@ -15,7 +15,7 @@ export function Switch({ className, ...props }: SwitchProps) {
       )}
     >
       {/* Shrinks as the border grows, so it stays inside the track at both ends. */}
-      <BaseSwitch.Thumb className="size-[calc(--spacing(5)-2*var(--border-width))] rounded-toggle bg-text transition-[translate,background-color] duration-150 data-checked:translate-x-4 data-checked:bg-on-fill data-disabled:bg-text-disabled motion-reduce:transition-none" />
+      <BaseSwitch.Thumb className="size-[calc(--spacing(5)-2*var(--border-width))] rounded-toggle bg-text transition-[translate,background-color] duration-150 data-checked:translate-x-4 data-checked:bg-on-accent data-disabled:bg-text-disabled motion-reduce:transition-none" />
     </BaseSwitch.Root>
   );
 }

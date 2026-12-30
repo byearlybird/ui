@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       intent: {
         danger:
-          "bg-danger text-on-fill hover:bg-danger-hover disabled:bg-fill-disabled disabled:hover:bg-fill-disabled",
+          "bg-danger-fill text-on-danger hover:bg-danger-hover disabled:bg-fill-disabled disabled:hover:bg-fill-disabled",
         ghost:
           "text-text-muted hover:bg-surface-hover hover:text-text disabled:hover:bg-transparent disabled:hover:text-text-disabled",
         "outline-danger":
           "border border-danger-border text-danger hover:bg-surface-hover disabled:border-border disabled:hover:bg-transparent",
         primary:
-          "bg-action text-on-fill hover:bg-action-hover disabled:bg-fill-disabled disabled:hover:bg-fill-disabled",
+          "bg-action text-on-action hover:bg-action-hover disabled:bg-fill-disabled disabled:hover:bg-fill-disabled",
         secondary:
           "border border-border bg-surface text-text hover:border-border-strong hover:bg-surface-hover disabled:bg-fill-disabled disabled:hover:border-border disabled:hover:bg-fill-disabled",
       },

@@ -77,7 +77,7 @@ export function Slider({
                   : undefined
               }
               // `has-`, as the focus goes to the range input inside the thumb.
-              className="size-6 rounded-toggle border-3 border-surface bg-action shadow-float transition-[scale] duration-150 ease-spring has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring data-dragging:scale-110 motion-reduce:transition-none"
+              className="size-6 rounded-toggle border-3 border-surface bg-action-mark shadow-float transition-[scale] duration-150 ease-spring has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring data-dragging:scale-110 motion-reduce:transition-none"
             />
           </BaseSlider.Track>
         </BaseSlider.Control>

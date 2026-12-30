@@ -10,9 +10,9 @@ const toggleButtonVariants = cva(
         neutral:
           "border-border-strong data-pressed:border-text data-pressed:bg-surface-hover",
         primary:
-          "border-border-strong data-pressed:border-action data-pressed:bg-action data-pressed:text-on-fill",
+          "border-border-strong data-pressed:border-action data-pressed:bg-action data-pressed:text-on-action",
         accent:
-          "border-border-strong data-pressed:border-accent-fill data-pressed:bg-accent-fill data-pressed:text-on-fill",
+          "border-border-strong data-pressed:border-accent-fill data-pressed:bg-accent-fill data-pressed:text-on-accent",
         ghost:
           "border-transparent data-pressed:border-border-strong data-pressed:bg-surface-hover",
       },

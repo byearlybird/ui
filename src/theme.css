@@ -180,6 +180,19 @@
     var(--color-text-disabled)
   );
 
+  /* What sits on each fill, for a theme whose fills can't share one tone: a yellow action takes
+     ink where a red danger takes paper. */
+  --color-on-action: var(--color-on-action, var(--color-on-fill));
+  --color-on-accent: var(--color-on-accent, var(--color-on-fill));
+  --color-on-danger: var(--color-on-danger, var(--color-on-fill));
+
+  /* `action` as a bare shape, a radio's dot or a slider's thumb, with no label to carry the
+     contrast. A theme whose action is pale on the page sets it darker. */
+  --color-action-mark: var(--color-action-mark, var(--color-action));
+
+  /* `danger` behind `on-danger`, for a theme where one red can't be both text and fill. */
+  --color-danger-fill: var(--color-danger-fill, var(--color-danger));
+
   /* The shapes that can part from `control`: buttons, fields you type or pick in, and the small
      round parts of switches, radios and sliders. */
   --radius-button: var(--radius-button, var(--radius-control));
@@ -224,7 +237,7 @@
 
   ::selection {
     background: var(--color-accent-fill);
-    color: var(--color-on-fill);
+    color: --theme(--color-on-accent inline);
   }
 }
 

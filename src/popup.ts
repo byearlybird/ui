@@ -11,7 +11,7 @@ export const optionVariants = cva(
       intent: {
         default: "text-text data-highlighted:bg-surface-hover",
         danger:
-          "text-danger data-highlighted:bg-danger data-highlighted:text-on-fill",
+          "text-danger data-highlighted:bg-danger-fill data-highlighted:text-on-danger",
       },
     },
     defaultVariants: {

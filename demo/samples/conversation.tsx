@@ -25,7 +25,7 @@ export function Conversation({ messages, onSend }: ConversationProps) {
             className={cx(
               "max-w-4/5 rounded-content px-3 py-2",
               from === "me"
-                ? "self-end bg-action text-on-fill"
+                ? "self-end bg-action text-on-action"
                 : "self-start bg-surface-hover text-text",
             )}
           >

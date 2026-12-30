@@ -74,7 +74,7 @@ const segmentedControlItemVariants = cva(
     variants: {
       intent: {
         primary:
-          "not-in-data-held:data-checked:text-on-fill data-targeted:text-on-fill fill-pending:data-checked:bg-action",
+          "not-in-data-held:data-checked:text-on-action data-targeted:text-on-action fill-pending:data-checked:bg-action",
         secondary:
           "not-in-data-held:data-checked:text-text data-targeted:text-text fill-pending:data-checked:bg-surface-hover fill-pending:data-checked:ring fill-pending:data-checked:ring-border-strong",
       },

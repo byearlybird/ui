@@ -67,7 +67,7 @@ const inputActionVariants = cva(
         ghost:
           "text-text-muted hover:bg-surface hover:text-text focus-visible:bg-surface focus-visible:text-text disabled:text-text-disabled disabled:hover:bg-transparent",
         primary:
-          "bg-action px-4 text-on-fill hover:bg-action-hover focus-visible:bg-action-hover disabled:bg-fill-disabled disabled:text-text-disabled",
+          "bg-action px-4 text-on-action hover:bg-action-hover focus-visible:bg-action-hover disabled:bg-fill-disabled disabled:text-text-disabled",
       },
     },
     defaultVariants: {

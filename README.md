@@ -34,6 +34,15 @@ bun run build        # the package in dist/ and the demo as a static site in out
 - `demo/`: the demo app and its previews, not published.
 - `docs/`: the theme and component reference.
 
+### Trying a theme
+
+The demo shows the components in each theme in `demo/themes`, one CSS file each,
+which overrides the same tokens an app would. Import a new one in
+`demo/index.css` and add it to the list in `demo/theme-controls.tsx`.
+
+The sample pages, in `demo/samples`, are whole screens made of the components, to
+judge a theme by. Add one to the list in `demo/samples.ts`.
+
 ### Writing a preview
 
 Each component has one file in `demo/previews`, named after its source file:

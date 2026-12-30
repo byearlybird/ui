@@ -10,7 +10,7 @@ export function Switch({ className, ...props }: SwitchProps) {
     <BaseSwitch.Root
       {...props}
       className={cx(
-        "inline-flex h-6 w-10 shrink-0 items-center rounded-toggle border border-border-strong p-0.5 transition-colors duration-150 hover:not-data-disabled:not-data-checked:border-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-checked:border-accent data-checked:bg-accent data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled motion-reduce:transition-none",
+        "inline-flex h-6 w-10 shrink-0 items-center rounded-toggle border border-border-strong p-0.5 transition-colors duration-150 hover:not-data-disabled:not-data-checked:border-text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-checked:border-accent-fill data-checked:bg-accent-fill data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled motion-reduce:transition-none",
         className,
       )}
     >

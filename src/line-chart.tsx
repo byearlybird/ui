@@ -10,9 +10,6 @@ export interface LineChartProps {
   "aria-label": string;
 }
 
-const WIDTH = 340;
-const HEIGHT = 150;
-const PAD = { left: 22, right: 8, top: 8, bottom: 20 };
 const MAX_DOTTED_POINTS = 31;
 
 export function LineChart({
@@ -26,63 +23,42 @@ export function LineChart({
   "aria-label": ariaLabel,
 }: LineChartProps) {
   const x = (index: number) =>
-    PAD.left +
-    (WIDTH - PAD.left - PAD.right) *
-      (values.length <= 1 ? 0.5 : index / (values.length - 1));
-  const y = (value: number) =>
-    PAD.top +
-    (HEIGHT - PAD.top - PAD.bottom) * (1 - (value - min) / (max - min));
+    values.length <= 1 ? "50%" : `${(100 * index) / (values.length - 1)}%`;
+  const y = (value: number) => `${(100 * (max - value)) / (max - min)}%`;
 
-  const points = values.flatMap((value, index) =>
-    value === null
-      ? []
-      : [
-          {
-            index,
-            x: x(index),
-            y: y(value),
-            // A lone moveto strokes nothing, so a point between two gaps exists only as its dot
-            alone:
-              (values[index - 1] ?? null) === null &&
-              (values[index + 1] ?? null) === null,
-          },
-        ],
-  );
-  let path = "";
-  for (const [i, point] of points.entries()) {
-    const joined = i > 0 && points[i - 1]?.index === point.index - 1;
-    path += `${joined ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`;
-  }
+  const points = values.flatMap((value, index) => {
+    if (value === null) return [];
+    const previous = values[index - 1] ?? null;
+    const next = values[index + 1] ?? null;
+    // No line reaches it, so it needs a dot
+    const isAlone = previous === null && next === null;
+    return [{ index, x: x(index), y: y(value), isAlone }];
+  });
   const latest = points.at(-1);
 
   return (
+    // Percentages, not a `viewBox`, which would scale the text and strokes with the width. The
+    // padding is room for the labels.
     <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
       aria-label={ariaLabel}
-      className="block h-auto w-full overflow-visible text-micro"
+      className="block aspect-34/15 w-full overflow-visible ps-5.5 pe-2 pt-2 pb-5 text-micro"
     >
       {band && (
         <rect
-          x={PAD.left}
           y={y(band[1])}
-          width={WIDTH - PAD.left - PAD.right}
-          height={y(band[0]) - y(band[1])}
+          width="100%"
+          height={`${(100 * (band[1] - band[0])) / (max - min)}%`}
           className="fill-accent-border"
         />
       )}
       {ticks.map((tick) => (
         <g key={tick}>
-          <line
-            x1={PAD.left}
-            x2={WIDTH - PAD.right}
-            y1={y(tick)}
-            y2={y(tick)}
-            className="stroke-border"
-          />
+          <line x2="100%" y1={y(tick)} y2={y(tick)} className="stroke-border" />
           <text
-            x={PAD.left - 6}
-            y={y(tick) + 3}
+            x={-6}
+            y={y(tick)}
+            dy={3}
             textAnchor="end"
             className="fill-text-muted"
           >
@@ -90,16 +66,24 @@ export function LineChart({
           </text>
         </g>
       ))}
-      <path
-        d={path}
-        fill="none"
-        strokeWidth={1.5}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        className="stroke-text"
-      />
+      {values.map((value, index) => {
+        const next = values[index + 1] ?? null;
+        if (value === null || next === null) return null;
+        return (
+          <line
+            key={index}
+            x1={x(index)}
+            y1={y(value)}
+            x2={x(index + 1)}
+            y2={y(next)}
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            className="stroke-text"
+          />
+        );
+      })}
       {points
-        .filter((point) => point.alone || values.length <= MAX_DOTTED_POINTS)
+        .filter((point) => point.isAlone || values.length <= MAX_DOTTED_POINTS)
         .map((point) => (
           <circle
             key={point.index}
@@ -118,12 +102,13 @@ export function LineChart({
           className="fill-accent-fill stroke-bg"
         />
       )}
-      <text x={PAD.left} y={HEIGHT - 4} className="fill-text-muted">
+      <text y="100%" dy={16} className="fill-text-muted">
         {startLabel}
       </text>
       <text
-        x={WIDTH - PAD.right}
-        y={HEIGHT - 4}
+        x="100%"
+        y="100%"
+        dy={16}
         textAnchor="end"
         className="fill-text-muted"
       >

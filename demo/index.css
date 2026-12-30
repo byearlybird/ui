@@ -1,3 +1,16 @@
-@import "@fontsource-variable/karla";
+@import "@fontsource/ibm-plex-serif/latin-400.css";
+@import "./fonts.css";
 @import "../src/theme.css";
 @import "../src/app.css";
+@import "./themes/doom.css";
+@import "./themes/modern.css";
+@import "./themes/zee.css";
+
+/* Not an inline style: the fallback for `light-dark()` reads only stylesheets (docs/theme.md). */
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}

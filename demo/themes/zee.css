@@ -1,0 +1,33 @@
+:root[data-theme="zee"] {
+  --radius-overlay: 4px;
+  --radius-content: 3px;
+  --radius-detail: 2px;
+  --radius-field: 2px;
+  --radius-control: 2px;
+  --radius-toggle: 999px;
+  /* The app imports the fonts: @fontsource-variable/ibm-plex-sans and @fontsource/ibm-plex-serif */
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --text-title--font-weight: 400;
+  --color-bg: light-dark(#f7f8fa, #101216);
+  --color-surface: light-dark(#ffffff, #131519);
+  --color-surface-hover: light-dark(#eceef2, #22252c);
+  --color-fill-disabled: light-dark(#eceef2, #1a1c22);
+  --color-border: light-dark(#dfe1e7, #24262b);
+  --color-border-strong: light-dark(#b9bcc6, #3e4149);
+  --color-text: light-dark(#16181d, #f3f5f9);
+  --color-text-muted: light-dark(#545762, #abadb6);
+  --color-text-disabled: light-dark(#abadb6, #545762);
+  --color-text-placeholder: light-dark(#626673, #8d909d);
+  --color-on-fill: #ffffff;
+  --color-action: #1348dc;
+  --color-action-hover: light-dark(#0f3ab4, #2a5cf0);
+  --color-accent: light-dark(#1348dc, #a1c9f0);
+  --color-accent-hover: light-dark(#0f3ab4, #c3def8);
+  --color-accent-border: light-dark(#bcccf5, #2a4060);
+  --color-accent-fill: #1348dc;
+  /* Dark is a compromise: it is both text on the page and a fill under `on-fill`. */
+  --color-danger: light-dark(#bd3538, #e5484d);
+  --color-danger-hover: light-dark(#a52d30, #ec5d5e);
+  --color-success: light-dark(#1b7532, #65ec7d);
+}

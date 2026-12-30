@@ -66,7 +66,10 @@ export function SelectValue({ className, ...props }: SelectValueProps) {
   return (
     <BaseSelect.Value
       {...props}
-      className={cx("truncate data-placeholder:text-text-disabled", className)}
+      className={cx(
+        "truncate data-placeholder:text-text-placeholder group-data-disabled/select:data-placeholder:text-text-disabled",
+        className,
+      )}
     />
   );
 }

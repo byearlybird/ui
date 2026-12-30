@@ -1,0 +1,31 @@
+:root[data-theme="modern"] {
+  --color-bg: light-dark(#ffffff, #0a0a0a);
+  --color-surface: light-dark(#ffffff, #171717);
+  --color-surface-hover: light-dark(#f5f5f5, #1f1f1f);
+  --color-fill-disabled: light-dark(#f5f5f5, #171717);
+  --color-border: light-dark(#e5e5e5, #2a2a2a);
+  --color-border-strong: light-dark(#c4c4c4, #454545);
+  --color-text: light-dark(#0a0a0a, #fafafa);
+  --color-text-muted: light-dark(#6b6b6b, #a1a1a1);
+  --color-text-disabled: light-dark(#b0b0b0, #555555);
+  --color-text-placeholder: light-dark(#6f6f6f, #8a8a8a);
+  --color-on-fill: light-dark(#fafafa, #171717);
+  --color-action: light-dark(#171717, #e5e5e5);
+  --color-action-hover: light-dark(#333333, #ffffff);
+  --color-accent: light-dark(#171717, #e5e5e5);
+  --color-accent-hover: light-dark(#404040, #ffffff);
+  --color-accent-border: light-dark(#d4d4d4, #454545);
+  --color-accent-fill: var(--color-accent);
+  --radius-content: 14px;
+  --radius-detail: 5px;
+  --radius-field: 8px;
+  --radius-control: 8px;
+  --radius-toggle: 999px;
+  /* The app imports the font: @fontsource-variable/inter */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* The type scale's small sizes are spaced out for Karla, which Inter doesn't need. */
+  --text-label: 0.875rem;
+  --text-label--letter-spacing: 0em;
+  --text-caption--letter-spacing: 0em;
+  --text-micro--letter-spacing: 0em;
+}

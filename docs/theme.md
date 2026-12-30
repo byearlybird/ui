@@ -21,7 +21,7 @@ here rather than reaching for a raw value at a usage site.
 | Group  | Tokens                                                                   |
 | ------ | ------------------------------------------------------------------------ |
 | Ground | `bg`, `surface`, `surface-hover`, `border`, `border-strong`, `scrim`     |
-| Text   | `text`, `text-muted`, `text-disabled`, `on-fill`                         |
+| Text   | `text`, `text-muted`, `text-disabled`, `text-placeholder`, `on-fill`     |
 | Action | `action`, `action-hover`, `fill-disabled`, `focus-ring`                  |
 | Status | `accent`, `info`, `danger`, `success` — each with `-hover` and `-border` |
 | Fill   | `accent-fill`                                                            |
@@ -32,6 +32,9 @@ in one place. No light accent reads both as text on the
 page and as a fill under `on-fill`, so fill with `accent-fill`, never `accent`.
 In light mode that fill reaches only 3:1 under `on-fill`, enough for icons and
 large text but not small text.
+
+`text-placeholder` is `text-disabled` unless an app sets it, which it should do
+if its placeholders have to be easy to read.
 
 The type scale (`text-display`, `text-title`, `text-heading`, `text-subhead`,
 `text-body`, `text-label`, `text-control`, `text-caption`, `text-micro`) carries

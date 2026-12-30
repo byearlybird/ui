@@ -88,7 +88,7 @@ export function SearchPalette<Item>({
                 ref={focusInput}
                 aria-label={label}
                 placeholder={label}
-                className="h-14 min-w-0 flex-1 bg-transparent text-body text-text caret-accent outline-none placeholder:text-text-disabled"
+                className="h-14 min-w-0 flex-1 bg-transparent text-body text-text caret-accent outline-none placeholder:text-text-placeholder"
               />
             </div>
             <div className="min-h-0 overflow-y-auto overscroll-contain">
@@ -104,11 +104,12 @@ export function SearchPalette<Item>({
                     value={item}
                     onClick={() => onChoose(item)}
                     // Rounder than menu rows so the highlight sits concentric
-                    // in the palette's rounded-field panel; `!` because cva
+                    // in the palette's rounded-field panel, unless a theme's
+                    // field radius is too small for that; `!` because cva
                     // doesn't merge away optionVariants' rounded-detail.
                     className={optionVariants({
                       className:
-                        "rounded-[calc(var(--radius-field)-0.5rem)]! py-2",
+                        "rounded-[max(var(--radius-detail),calc(var(--radius-field)-0.5rem))]! py-2",
                     })}
                   >
                     {renderItem(item)}

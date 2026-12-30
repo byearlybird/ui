@@ -1,0 +1,32 @@
+/* Latin only: the packages' stylesheets bring other alphabets, and the build inlines every file. */
+@font-face {
+  font-family: "Karla Variable";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/karla/files/karla-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Variable";
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Oxanium Variable";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2")
+    format("woff2-variations");
+}

@@ -81,6 +81,14 @@ export function CardTitle({ className, ...props }: CardTitleProps) {
   return <h3 {...props} className={cx("text-subhead text-text", className)} />;
 }
 
+export type CardDescriptionProps = ComponentPropsWithRef<"p">;
+
+export function CardDescription({ className, ...props }: CardDescriptionProps) {
+  return (
+    <p {...props} className={cx("text-label text-text-muted", className)} />
+  );
+}
+
 export type CardContentProps = ComponentPropsWithRef<"div">;
 
 export function CardContent({ className, ...props }: CardContentProps) {

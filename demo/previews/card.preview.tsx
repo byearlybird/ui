@@ -1,6 +1,7 @@
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardImage,
   CardTitle,
@@ -22,6 +23,22 @@ export function Elevation() {
           <CardTitle>Raised</CardTitle>
         </CardHeader>
         <CardContent>For a card floating over other content.</CardContent>
+      </Card>
+    </div>
+  );
+}
+
+export function WithDescription() {
+  return (
+    <div className="max-w-xs">
+      <Card>
+        <CardHeader>
+          <CardTitle>Upgrade your plan</CardTitle>
+          <CardDescription>Your trial ends in three days.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          Paid plans add shared notebooks and longer history.
+        </CardContent>
       </Card>
     </div>
   );

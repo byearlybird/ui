@@ -2,9 +2,17 @@ export { Badge } from "./badge";
 export type { BadgeProps } from "./badge";
 export { Button, ButtonLink } from "./button";
 export type { ButtonLinkProps, ButtonProps } from "./button";
-export { Card, CardContent, CardHeader, CardImage, CardTitle } from "./card";
+export {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardImage,
+  CardTitle,
+} from "./card";
 export type {
   CardContentProps,
+  CardDescriptionProps,
   CardHeaderProps,
   CardImageProps,
   CardProps,

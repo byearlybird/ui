@@ -18,6 +18,10 @@ function getSnapshot(): boolean {
   return getDesktopQuery().matches;
 }
 
+function getServerSnapshot(): boolean {
+  return false;
+}
+
 export function useIsDesktop(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot);
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

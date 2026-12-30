@@ -99,8 +99,11 @@ export function useFillDrag(
     },
 
     onPointerCancel(event: PointerEvent<HTMLElement>) {
-      if (isHeld(drag.current))
+      const state = drag.current;
+      if (isHeld(state)) {
+        if (event.pointerId !== state.pointerId) return;
         letGo(event.currentTarget, itemsOf(event.currentTarget));
+      }
       drag.current = { kind: "idle" };
     },
 

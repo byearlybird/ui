@@ -84,6 +84,8 @@ export function useSelectorFill(
       resizes.disconnect();
       marks.disconnect();
       if (fillMotion.frameId !== null) cancelAnimationFrame(fillMotion.frameId);
+      // The effect can run again, and a frame left here would stop every later slide.
+      fillMotion.frameId = null;
     };
   }, [currentSelector]);
 

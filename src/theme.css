@@ -355,16 +355,14 @@
     border-color 150ms ease-out,
     color 150ms ease-out;
 
-  &:active:not(:disabled, [data-disabled]) {
-    scale: 1.04;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled, [data-disabled]) {
+      scale: 1.04;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-
-    &:active {
-      scale: none;
-    }
   }
 }
 
@@ -375,15 +373,13 @@
     border-color 150ms ease-out,
     color 150ms ease-out;
 
-  &[data-held]:not(:disabled, [data-disabled]) {
-    scale: 1.02;
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-held]:not(:disabled, [data-disabled]) {
+      scale: 1.02;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-
-    &[data-held] {
-      scale: none;
-    }
   }
 }

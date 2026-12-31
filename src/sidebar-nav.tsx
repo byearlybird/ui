@@ -33,7 +33,6 @@ export function SidebarNav({
 
 export type SidebarNavGroupProps = ComponentPropsWithRef<"div">;
 
-/** Spaces a run of items. */
 export function SidebarNavGroup({ className, ...props }: SidebarNavGroupProps) {
   return (
     <div

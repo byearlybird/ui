@@ -30,9 +30,8 @@ export function InputGroup({ children, className, ...props }: InputGroupProps) {
       data-slot="input-group"
       className={cx(
         "flex min-h-8 pointer-coarse:min-h-11 w-full min-w-0 items-center overflow-hidden rounded-input border border-border bg-surface-hover text-body text-text transition-colors duration-150 ease-out motion-reduce:transition-none focus-within:border-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus-ring hover:not-has-[[data-slot=input][data-disabled]]:border-border-strong has-[[data-slot=input][aria-invalid=true]]:border-danger has-[[data-slot=input][data-disabled]]:cursor-not-allowed has-[[data-slot=input][data-disabled]]:bg-fill-disabled has-[[data-slot=input][data-disabled]]:text-text-disabled has-[[data-slot=input][data-invalid]]:border-danger",
-        // The group draws the border, fill and ring, so the input inside drops its own,
-        // and its height, which the border would add to. These child
-        // selectors outrank the input's classes.
+        // The group draws the border, fill and ring, so the input inside drops its own, and its
+        // height, which the border would add to. These child selectors outrank the input's classes.
         "*:data-[slot=input]:min-h-0 *:data-[slot=input]:self-stretch *:data-[slot=input]:min-w-0 *:data-[slot=input]:flex-1 *:data-[slot=input]:rounded-none [&>[data-slot=icon]+[data-slot=input]]:ps-2 *:data-[slot=input]:border-0 *:data-[slot=input]:bg-transparent *:data-[slot=input]:outline-0 *:data-[slot=input]:transition-none *:data-[slot=input]:focus-visible:outline-0 [&>[data-slot=input][data-disabled]]:bg-transparent",
         className,
       )}

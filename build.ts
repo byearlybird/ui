@@ -12,7 +12,7 @@ await Bun.build({
 });
 
 // Copied rather than built: it is source for the app's own Tailwind build.
-await $`cp src/theme.css src/app.css dist/`;
+await $`cp -r src/theme.css src/palette.css src/app.css src/themes dist/`;
 
 await Bun.build({
   entrypoints: ["demo/index.html"],

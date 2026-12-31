@@ -11,7 +11,7 @@ import { useInsertionEffect, useState, useSyncExternalStore } from "react";
 import { previews } from "./previews";
 import type { Preview } from "./previews";
 import { samples } from "./samples";
-import { ThemeControls } from "./theme-controls";
+import { PackageThemeStyle, ThemeControls } from "./theme-controls";
 import type { Mode, Theme } from "./theme-controls";
 
 function subscribeToHash(onChange: () => void) {
@@ -94,7 +94,7 @@ export function App() {
     samples.find((candidate) => candidate.slug === slug) ?? samples[0];
   const current = preview ?? sample;
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("early-bird");
+  const [theme, setTheme] = useState<Theme>("finch");
   const [mode, setMode] = useState<Mode>("system");
   useRootTheme(theme, mode);
 
@@ -109,6 +109,7 @@ export function App() {
 
   return (
     <div className="flex h-full flex-col md:flex-row">
+      <PackageThemeStyle />
       <nav
         aria-label="Pages"
         className="hidden h-full w-56 shrink-0 flex-col overflow-y-auto border-e border-border bg-surface px-3 py-6 md:flex"

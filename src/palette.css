@@ -1,0 +1,5 @@
+/* The product palette is intentionally closed: use semantic tokens only. In a file of its own, as it
+   has to come before the theme's colors and must not run again when an app imports another theme. */
+@theme {
+  --color-*: initial;
+}

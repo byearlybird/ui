@@ -9,12 +9,24 @@ import {
 } from "@byearlybird/ui";
 
 import { CopyThemeButton } from "./copy-theme-button";
-import { readThemeCss } from "./theme-css" with { type: "macro" };
+import {
+  readPackageThemeCss,
+  readThemeCss,
+} from "./theme-css" with { type: "macro" };
+
+const starlingCss = readPackageThemeCss("starling");
+
+/** Sets the package's other theme by `data-theme`, as the files in `demo/themes` do for theirs. */
+export function PackageThemeStyle() {
+  return (
+    <style>{`:root[data-theme="starling"] ${starlingCss.slice(starlingCss.indexOf("{"))}`}</style>
+  );
+}
 
 const themes = [
-  // The defaults in `src/theme.css`.
-  { value: "early-bird", label: "Early Bird", css: null },
-  { value: "starling", label: "Starling", css: readThemeCss("starling") },
+  // The default, which `src/theme.css` imports.
+  { value: "finch", label: "Finch", css: null },
+  { value: "starling", label: "Starling", css: starlingCss },
   { value: "gippity", label: "Gippity", css: readThemeCss("gippity") },
   { value: "zee", label: "Zee", css: readThemeCss("zee") },
   { value: "nada", label: "Nada", css: readThemeCss("nada") },

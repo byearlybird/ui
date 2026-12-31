@@ -9,6 +9,9 @@ every app starts from, and the React primitives built on top of them.
 @import "@byearlybird/ui/app.css";
 ```
 
+For the colors of another theme, import it after `theme.css` (see
+[Themes](docs/theme.md#themes)).
+
 `app.css` makes the window the app's frame. A website, whose document scrolls and
 whose text can be selected, leaves it out (see
 [Apps and websites](docs/theme.md#apps-and-websites)).
@@ -30,6 +33,7 @@ bun run build        # the package in dist/ and the demo as a static site in out
 
 - `src/`: the published library. Export new components from `src/index.ts`.
 - `src/theme.css`: tokens, base resets and utilities.
+- `src/themes/`: the colors. `theme.css` imports `finch.css`, the default.
 - `src/app.css`: the base styles that make the window an app's frame.
 - `demo/`: the demo app and its previews, not published.
 - `docs/`: the theme and component reference.
@@ -38,7 +42,9 @@ bun run build        # the package in dist/ and the demo as a static site in out
 
 The demo shows the components in each theme in `demo/themes`, one CSS file each,
 which overrides the same tokens an app would. Import a new one in
-`demo/index.css` and add it to the list in `demo/theme-controls.tsx`.
+`demo/index.css` and add it to the list in `demo/theme-controls.tsx`. The package's
+own themes come from `src/themes`; restart `bun run dev` to see a change to
+`starling.css`.
 
 The sample pages, in `demo/samples`, are whole screens made of the components, to
 judge a theme by. Add one to the list in `demo/samples.ts`.

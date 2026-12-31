@@ -1,0 +1,48 @@
+/* The default, which `theme.css` imports. A theme sets the same tokens as this one.
+
+   Each color is `light-dark(light, dark)`, picked by the `color-scheme` of the element it is used
+   on, so an app overrides a token once for both modes, and `color-scheme: light` or `dark` on any
+   element pins it.
+
+   Light mode inverts the roles: `action` turns ink-dark and `on-fill` paper-light, so the fills
+   `on-fill` sits on (action, danger) are dark enough to carry light text. `action` takes on a little
+   of the accent as the pointer moves over it.
+
+   The accent is two hues: a thistle for text, outlines and chart bands, and `accent-fill`, a yellow
+   for small fills, the same in both modes. No light tone reads on that yellow, so `on-accent` is
+   ink. */
+@theme {
+  --color-bg: light-dark(#f5f5ef, #131410);
+  --color-scrim: light-dark(#403f35, #000000);
+  --color-surface: light-dark(#fefefc, #1d1e1a);
+  --color-surface-hover: light-dark(#eeeee6, #2a2b26);
+  --color-border: light-dark(#e3e3d9, #2f302a);
+  --color-border-strong: light-dark(#b8b7a4, #56574b);
+  --color-text-disabled: light-dark(#acaa9d, #616155);
+  --color-text-muted: light-dark(#616055, #a5a496);
+  --color-text: light-dark(#141511, #f8f8f2);
+
+  --color-action: light-dark(#141511, #f5f6f1);
+  --color-action-hover: light-dark(#4a2a42, #efcfe3);
+
+  --color-accent: light-dark(#7f3a69, #e0a8cb);
+  --color-accent-hover: light-dark(#652c53, #ecc4dd);
+  --color-accent-border: light-dark(#ecd5e3, #50304a);
+  --color-accent-fill: #fad02c;
+  --color-on-accent: #141511;
+
+  --color-info: light-dark(#1d6a9c, #69b5e5);
+  --color-info-hover: light-dark(#175a85, #7fbfe8);
+  --color-info-border: light-dark(#b7d5e9, #264c64);
+
+  --color-danger: light-dark(#bd3538, #ec6567);
+  --color-danger-hover: light-dark(#a52d30, #ef7b7d);
+  --color-danger-border: light-dark(#efbfc0, #642628);
+
+  --color-success: light-dark(#1d7d36, #65ec7d);
+  --color-success-hover: light-dark(#186a2d, #7bef90);
+  --color-success-border: light-dark(#bde2c6, #266432);
+
+  --color-on-fill: light-dark(#fefefc, #131410);
+  --color-fill-disabled: light-dark(#eeeee6, #1d1e1a);
+}

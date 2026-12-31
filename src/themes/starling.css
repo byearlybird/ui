@@ -1,6 +1,6 @@
 /* From a photo of a starling: midnight and teal plumage, violet throat, yellow beak, cream flecks,
    brown feather edges, coral legs, and the moss behind it. */
-:root[data-theme="starling"] {
+@theme {
   /* Pale haze by day, plumage by night. */
   --color-bg: light-dark(#e8ebf0, #0b1424);
   --color-scrim: light-dark(#2e2d51, #02040b);
@@ -18,10 +18,10 @@
   /* The sheen: teal turns violet as the pointer moves over it. */
   --color-action: light-dark(#1b5471, #f0e0c6);
   --color-action-hover: light-dark(#4f4683, #cbbff2);
-  /* Beak. */
+  /* Beak, but for the chart bands, which take the throat's violet so the yellow stands out. */
   --color-accent: light-dark(#7a5200, #f9d01f);
   --color-accent-hover: light-dark(#5f3f00, #fbdc55);
-  --color-accent-border: light-dark(#fae48c, #5e4c0c);
+  --color-accent-border: light-dark(#d6d0ee, #433c6e);
   --color-accent-fill: #f9d01f;
   --color-on-accent: #0f1b32;
   /* Throat. */

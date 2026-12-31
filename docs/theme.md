@@ -12,6 +12,26 @@ after the theme. The document never scrolls, so each view owns its scrolling
 regions, and text can't be selected unless it has `select-text`. A website, such
 as documentation, leaves it out.
 
+## Themes
+
+A theme is a set of colors. `theme.css` brings in Finch, the default. An app that
+wants another imports it next:
+
+```css
+@import "@byearlybird/ui/theme.css";
+@import "@byearlybird/ui/themes/starling.css";
+@import "@byearlybird/ui/app.css";
+```
+
+| Theme    | Look                                                                      |
+| -------- | ------------------------------------------------------------------------- |
+| Finch    | Greys with a hint of sage, ink actions, a thistle accent and yellow fills |
+| Starling | Blue-grey and midnight, teal actions that turn violet, and yellow fills   |
+
+An app can import `themes/finch.css` too, to stay on Finch if the default changes.
+Its own `@theme` still comes last, and overrides either. A theme sets every token
+`finch.css` does, so a token added there is added to each.
+
 ## The palette is closed
 
 `--color-*: initial` drops Tailwind's stock colors, so `bg-white` and
@@ -149,11 +169,11 @@ variables: override one in `@theme`, not by setting `--color-focus-ring`. For
 the same reason, the `vellum` and `vellum-flush` utilities turn solid under
 reduced transparency but `bg-vellum` does not, so use the utilities.
 
-The theme's accent is two hues: a thistle for text, outlines and chart bands, and
+Finch's accent is two hues: a thistle for text, outlines and chart bands, and
 a yellow, `accent-fill`, for small fills such as a switch. An app with a hue of its
 own overrides the accent tokens in its own `@theme`, as
 [Overriding tokens](#overriding-tokens) shows. Set `--color-accent-fill` and
 `--color-on-accent` there too, or its switches stay yellow, and
 `--color-action-hover`, which has a little of the thistle in it. The neutrals are
-greys with a hint of sage in every app.
+the theme's in every app.
 A component never needs to know which app it is in.

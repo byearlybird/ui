@@ -315,6 +315,27 @@
   }
 }
 
+/* Carries a control's press area out to 44px on a touch screen, without changing how it looks.
+   Neighbors need 44px between their centers, or the later one takes presses meant for the other.
+   `:where` leaves the position to any class that sets it, such as `absolute`. */
+@utility touch-target {
+  :where(&) {
+    position: relative;
+  }
+
+  @media (pointer: coarse) {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, --spacing(11));
+      height: max(100%, --spacing(11));
+      translate: -50% -50%;
+    }
+  }
+}
+
 /* `pop-field` grows less because a select trigger is wider, so the same swell reads larger. Text
    fields don't swell: pressing one to place the caret shouldn't move it. */
 @utility pop {

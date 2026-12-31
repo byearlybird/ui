@@ -99,6 +99,10 @@ The layers follow stationery, and `theme.css` says why by the tokens. Use the
 together), and `shadow-float` or `shadow-lifted` for the two heights above
 the page.
 
+Controls smaller than 44px take the `touch-target` utility, which widens the
+press area to 44px on a touch screen and leaves the look alone. Put it on an
+app's own small controls too, with 44px between the centers of neighbors.
+
 The theme follows the system: dark or light, as the system prefers. There is no
 in-app switch, but an app can pin a mode for the whole page:
 

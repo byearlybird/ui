@@ -71,6 +71,7 @@ export {
   SheetHeader,
   SheetPopup,
   SheetTitle,
+  SheetTop,
   SheetTrigger,
 } from "./sheet";
 export type {
@@ -83,6 +84,7 @@ export type {
   SheetSide,
   SheetSize,
   SheetTitleProps,
+  SheetTopProps,
 } from "./sheet";
 export { EmptyState } from "./empty-state";
 export type { EmptyStateProps } from "./empty-state";
@@ -135,8 +137,12 @@ export type {
   SelectTriggerProps,
   SelectValueProps,
 } from "./select";
-export { SidebarNav, SidebarNavItem } from "./sidebar-nav";
-export type { SidebarNavItemProps, SidebarNavProps } from "./sidebar-nav";
+export { SidebarNav, SidebarNavGroup, SidebarNavItem } from "./sidebar-nav";
+export type {
+  SidebarNavGroupProps,
+  SidebarNavItemProps,
+  SidebarNavProps,
+} from "./sidebar-nav";
 export { Slider, SliderBand, SliderScale } from "./slider";
 export type { SliderBandProps, SliderProps } from "./slider";
 export { Stat } from "./stat";

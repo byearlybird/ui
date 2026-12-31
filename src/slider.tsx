@@ -65,7 +65,7 @@ export function Slider({
         // Room under the control for a `SliderScale`, which hangs below it.
         className={cx("px-3 has-[[data-slot=slider-scale]]:pb-5", className)}
       >
-        <BaseSlider.Control className="relative flex h-9 touch-none items-center select-none">
+        <BaseSlider.Control className="relative flex h-9 pointer-coarse:h-11 touch-none items-center select-none">
           {children}
           <BaseSlider.Track className="relative h-1 w-full rounded-toggle bg-border-strong">
             <BaseSlider.Thumb
@@ -100,7 +100,7 @@ export function SliderBand({ from, to }: SliderBandProps) {
   return (
     <span
       aria-hidden="true"
-      className="absolute inset-y-2.5 rounded-detail bg-accent-border"
+      className="absolute inset-y-2.5 pointer-coarse:inset-y-3.5 rounded-detail bg-accent-border"
       // Widened by the thumb's width, so a thumb at either end sits inside the band.
       style={{
         left: `calc(${start}% - 0.75rem)`,

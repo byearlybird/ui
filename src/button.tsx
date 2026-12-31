@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-button whitespace-nowrap select-none pop focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled [&>svg]:size-4",
+  "inline-flex items-center justify-center gap-2 rounded-button whitespace-nowrap select-none pop touch-target focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled [&>svg]:size-4",
   {
     variants: {
       intent: {
@@ -20,14 +20,14 @@ const buttonVariants = cva(
           "border border-border bg-surface text-text hover:border-border-strong hover:bg-surface-hover disabled:bg-fill-disabled disabled:hover:border-border disabled:hover:bg-fill-disabled",
       },
       size: {
-        default: "px-6 py-2.5 text-control",
+        default:
+          "h-8 px-4 text-control pointer-coarse:h-11 pointer-coarse:px-6",
         fab: "size-15 shrink-0 p-0 shadow-float [&>svg]:size-6",
-        icon: "size-10 shrink-0 p-0",
-        "icon-sm": "size-8 shrink-0 p-0 [&>svg]:size-3.5",
-        sm: "px-4 py-2 text-label",
-        // As tall as a line of text, to sit in a header row without making it taller. Its press
-        // area reaches past it on a touch screen.
-        xs: "relative h-6 px-3 text-label pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-2.5",
+        icon: "size-8 shrink-0 p-0 pointer-coarse:size-10",
+        "icon-sm": "size-7 shrink-0 p-0 pointer-coarse:size-8 [&>svg]:size-3.5",
+        sm: "h-7 px-3 text-label pointer-coarse:h-9 pointer-coarse:px-4",
+        // As tall as a line of text, to sit in a header row without making it taller.
+        xs: "h-6 px-3 text-label",
       },
     },
     defaultVariants: {

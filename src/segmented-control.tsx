@@ -52,8 +52,8 @@ export function SegmentedControl<Value>({
           if (ref) ref.current = node;
         }}
         className={cx(
-          "relative inline-flex touch-pan-y rounded-control border border-border bg-surface",
-          size === "sm" ? "gap-0.5 p-0.5" : "gap-1 p-1",
+          "relative inline-flex touch-pan-y rounded-control gap-0.5 border border-border bg-surface p-0.5",
+          size === "md" && "pointer-coarse:gap-1 pointer-coarse:p-1",
           className,
         )}
       >
@@ -69,7 +69,7 @@ export function SegmentedControl<Value>({
 }
 
 const segmentedControlItemVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 rounded-control text-label font-medium whitespace-nowrap text-text-muted transition-colors duration-150 select-none not-in-data-held:hover:not-data-checked:not-data-disabled:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled motion-reduce:transition-none [&>svg]:size-4",
+  "touch-target inline-flex items-center justify-center gap-2 rounded-control text-label font-medium whitespace-nowrap text-text-muted transition-colors duration-150 select-none not-in-data-held:hover:not-data-checked:not-data-disabled:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:text-text-disabled motion-reduce:transition-none [&>svg]:size-4",
   {
     variants: {
       intent: {
@@ -79,8 +79,8 @@ const segmentedControlItemVariants = cva(
           "not-in-data-held:data-checked:text-text data-targeted:text-text fill-pending:data-checked:bg-surface-hover fill-pending:data-checked:ring fill-pending:data-checked:ring-border-strong",
       },
       size: {
-        md: "h-8 px-4",
-        sm: "h-7 px-3",
+        md: "h-6.5 px-3 pointer-coarse:h-8 pointer-coarse:px-4",
+        sm: "h-5.5 px-3 pointer-coarse:h-7",
       },
     },
   },

@@ -19,28 +19,31 @@
 
      Light mode inverts the roles: `action` turns ink-dark and `on-fill`
      paper-light, so the fills `on-fill` sits on (action, danger) are dark
-     enough to carry light text. Accent splits: dark for text, and a brighter
-     `accent-fill` that clears only 3:1 under `on-fill`, enough for icons and
-     large text. A light yellow can't do either, so the default light accent is
-     tangerine. */
+     enough to carry light text. `action` takes on a little of the accent as the
+     pointer moves over it.
+
+     The accent is two hues: a thistle for text, outlines and chart bands, and
+     `accent-fill`, a yellow for small fills, the same in both modes. No light
+     tone reads on that yellow, so `on-accent` is ink. */
   --color-*: initial;
-  --color-bg: light-dark(#fcfcfb, #141413);
-  --color-scrim: light-dark(#464340, #000000);
-  --color-surface: light-dark(#ffffff, #1e1e1c);
-  --color-surface-hover: light-dark(#f4f3f1, #2a2a28);
-  --color-border: light-dark(#eae9e6, #2d2d2b);
-  --color-border-strong: light-dark(#c6c4bf, #4a4946);
-  --color-text-disabled: light-dark(#b6b3ac, #5e5d59);
-  --color-text-muted: light-dark(#69665f, #9c9993);
-  --color-text: light-dark(#141413, #faf9f5);
+  --color-bg: light-dark(#f5f5ef, #131410);
+  --color-scrim: light-dark(#403f35, #000000);
+  --color-surface: light-dark(#fefefc, #1d1e1a);
+  --color-surface-hover: light-dark(#eeeee6, #2a2b26);
+  --color-border: light-dark(#e3e3d9, #2f302a);
+  --color-border-strong: light-dark(#b8b7a4, #56574b);
+  --color-text-disabled: light-dark(#acaa9d, #616155);
+  --color-text-muted: light-dark(#616055, #a5a496);
+  --color-text: light-dark(#141511, #f8f8f2);
 
-  --color-action: light-dark(#141413, #faf9f5);
-  --color-action-hover: light-dark(#302e2b, #ffffff);
+  --color-action: light-dark(#141511, #f5f6f1);
+  --color-action-hover: light-dark(#4a2a42, #efcfe3);
 
-  --color-accent: light-dark(#a85412, #f6c16b);
-  --color-accent-hover: light-dark(#8f470f, #ffd390);
-  --color-accent-border: light-dark(#fcd9c5, #543e1a);
-  --color-accent-fill: light-dark(#e37215, var(--color-accent));
+  --color-accent: light-dark(#7f3a69, #e0a8cb);
+  --color-accent-hover: light-dark(#652c53, #ecc4dd);
+  --color-accent-border: light-dark(#ecd5e3, #50304a);
+  --color-accent-fill: #fad02c;
+  --color-on-accent: #141511;
 
   --color-info: light-dark(#1d6a9c, #69b5e5);
   --color-info-hover: light-dark(#175a85, #7fbfe8);
@@ -54,8 +57,8 @@
   --color-success-hover: light-dark(#186a2d, #7bef90);
   --color-success-border: light-dark(#bde2c6, #266432);
 
-  --color-on-fill: light-dark(#fcfcfb, #141413);
-  --color-fill-disabled: light-dark(#f4f3f1, #1e1e1c);
+  --color-on-fill: light-dark(#fefefc, #131410);
+  --color-fill-disabled: light-dark(#eeeee6, #1d1e1a);
 
   --color-vellum-edge: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1));
   --color-lift-shade: light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.6));
@@ -183,7 +186,6 @@
   /* What sits on each fill, for a theme whose fills can't share one tone: a yellow action takes
      ink where a red danger takes paper. */
   --color-on-action: var(--color-on-action, var(--color-on-fill));
-  --color-on-accent: var(--color-on-accent, var(--color-on-fill));
   --color-on-danger: var(--color-on-danger, var(--color-on-fill));
 
   /* `action` as a bare shape, a radio's dot or a slider's thumb, with no label to carry the
@@ -237,7 +239,7 @@
 
   ::selection {
     background: var(--color-accent-fill);
-    color: --theme(--color-on-accent inline);
+    color: var(--color-on-accent);
   }
 }
 

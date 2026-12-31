@@ -39,6 +39,7 @@
   --color-accent-hover: light-dark(#094f9f, #a3cdff);
   --color-accent-border: light-dark(#cfe3fb, #26456b);
   --color-accent-fill: light-dark(#2f7df6, #4c9bff);
+  --color-on-accent: var(--color-on-fill);
   --color-info: light-dark(#0b62c4, #7ab8ff);
   --color-info-hover: light-dark(#094f9f, #a3cdff);
   --color-info-border: light-dark(#bcd7f7, #26456b);

@@ -26,6 +26,7 @@
   --color-accent-hover: light-dark(#0f3ab4, #c3def8);
   --color-accent-border: light-dark(#bcccf5, #2a4060);
   --color-accent-fill: #1348dc;
+  --color-on-accent: var(--color-on-fill);
   /* Dark is a compromise: it is both text on the page and a fill under `on-fill`. */
   --color-danger: light-dark(#bd3538, #e5484d);
   --color-danger-hover: light-dark(#a52d30, #ec5d5e);

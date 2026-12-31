@@ -30,13 +30,14 @@ here rather than reaching for a raw value at a usage site.
 
 Every color is one `light-dark(light, dark)` value, so a token has both modes
 in one place. No light accent reads both as text on the
-page and as a fill under `on-fill`, so fill with `accent-fill`, never `accent`.
-In light mode that fill reaches only 3:1 under `on-fill`, enough for icons and
-large text but not small text.
+page and as a fill, so fill with `accent-fill`, never `accent`.
+The default fill is a bright yellow in both modes, with ink (`on-accent`) on it.
+It is faint against a light page, so don't use it for a bare shape or a line that
+has to be seen by itself.
 
-Put `on-action`, `on-accent` and `on-danger` on their own fills. Each is `on-fill`
-unless an app sets it, which it should do when its fills can't share one tone: a
-bright yellow action needs ink where a red danger needs paper.
+Put `on-action`, `on-accent` and `on-danger` on their own fills. `on-action` and
+`on-danger` are `on-fill` unless an app sets them, which it should do when its
+fills can't share one tone. `on-accent` is ink, for the yellow.
 
 Two more follow another token until an app sets them. `action-mark` is `action`
 as a bare shape, such as a radio's dot or a slider's thumb, and has to stand out
@@ -105,12 +106,15 @@ both modes with `light-dark()`, or one value for both:
 @theme {
   --color-accent: light-dark(#2f7a5c, #7fd1a8);
   --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
+  --color-on-accent: var(--color-on-fill);
+  --color-action-hover: light-dark(#1f3d31, #cfeadd);
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 ```
 
-`accent-fill` has its own light value, so an app that changes the accent sets
-it too.
+`accent-fill`, `on-accent` and `action-hover` have their own values, so an app that
+changes the accent sets them too. Here `on-fill` goes back on the fill, in place of the ink
+that suits the yellow.
 
 A token can also be overridden on one part of the page, by setting the variable
 on a wrapper:
@@ -119,6 +123,8 @@ on a wrapper:
 .promo {
   --color-accent: light-dark(#2f7a5c, #7fd1a8);
   --color-accent-fill: light-dark(#3b9a74, var(--color-accent));
+  --color-on-accent: var(--color-on-fill);
+  --color-action-hover: light-dark(#1f3d31, #cfeadd);
 }
 ```
 
@@ -143,10 +149,11 @@ variables: override one in `@theme`, not by setting `--color-focus-ring`. For
 the same reason, the `vellum` and `vellum-flush` utilities turn solid under
 reduced transparency but `bg-vellum` does not, so use the utilities.
 
-The theme's accent is a yellow (tangerine in light mode, where a yellow can't be
-read). An app with a hue of its own overrides the accent tokens in its own `@theme`,
-each as one `light-dark()` value, as [Overriding tokens](#overriding-tokens)
-shows. Set `--color-accent-fill` there too: in light mode accent text has to be
-dark, so the fill needs a brighter tone. The neutrals are plain greys in every
-app.
+The theme's accent is two hues: a thistle for text, outlines and chart bands, and
+a yellow, `accent-fill`, for small fills such as a switch. An app with a hue of its
+own overrides the accent tokens in its own `@theme`, as
+[Overriding tokens](#overriding-tokens) shows. Set `--color-accent-fill` and
+`--color-on-accent` there too, or its switches stay yellow, and
+`--color-action-hover`, which has a little of the thistle in it. The neutrals are
+greys with a hint of sage in every app.
 A component never needs to know which app it is in.

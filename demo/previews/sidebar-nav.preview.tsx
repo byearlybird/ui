@@ -3,7 +3,7 @@ import {
   GearIcon,
   BarbellIcon,
 } from "@phosphor-icons/react";
-import { SidebarNav, SidebarNavItem } from "@byearlybird/ui";
+import { SidebarNav, SidebarNavGroup, SidebarNavItem } from "@byearlybird/ui";
 import { useState } from "react";
 
 const views = [
@@ -32,7 +32,7 @@ export function Default() {
 
   return (
     <SidebarNav className="h-80 w-50 rounded-content border border-border bg-surface px-3 pt-4 pb-6">
-      <div className="flex flex-1 flex-col gap-1">{views.map(item)}</div>
+      <SidebarNavGroup className="flex-1">{views.map(item)}</SidebarNavGroup>
       <div className="border-t border-border pt-3">{item(settings)}</div>
     </SidebarNav>
   );

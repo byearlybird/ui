@@ -21,7 +21,7 @@ export function CollapsibleTrigger({
     <BaseCollapsible.Trigger
       {...props}
       className={cx(
-        "group flex w-full items-center gap-1.5 rounded-detail text-caption font-bold text-text-muted transition-colors duration-150 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none",
+        "group flex min-h-5 pointer-coarse:min-h-11 w-full items-center gap-1.5 rounded-detail text-caption font-bold text-text-muted transition-colors duration-150 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none",
         className,
       )}
     >

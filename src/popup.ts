@@ -5,7 +5,7 @@ export const popupVariants = cva(
 );
 
 export const optionVariants = cva(
-  "flex min-h-9 cursor-default items-center gap-3 rounded-detail px-3 text-control outline-none select-none data-disabled:text-text-disabled [&>svg]:size-4",
+  "flex min-h-7.5 pointer-coarse:min-h-11 cursor-default items-center gap-3 rounded-detail px-3 text-control outline-none select-none data-disabled:text-text-disabled [&>svg]:size-4",
   {
     variants: {
       intent: {

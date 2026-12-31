@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 
 const toggleButtonVariants = cva(
-  "inline-flex size-10 shrink-0 items-center justify-center rounded-button border text-text pop select-none hover:not-data-pressed:not-data-disabled:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled data-disabled:text-text-disabled [&>svg]:size-4.5",
+  "inline-flex size-8 pointer-coarse:size-10 shrink-0 items-center justify-center rounded-button border text-text pop touch-target select-none hover:not-data-pressed:not-data-disabled:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill-disabled data-disabled:text-text-disabled [&>svg]:size-4 pointer-coarse:[&>svg]:size-4.5",
   {
     variants: {
       intent: {

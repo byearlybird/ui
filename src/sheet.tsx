@@ -1,4 +1,4 @@
-import { XIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, XIcon } from "@phosphor-icons/react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { cva, cx } from "class-variance-authority";
 import {
@@ -506,7 +506,7 @@ export function SheetCloseButton(props: SheetCloseButtonProps) {
       // In line with the bar's row, and above the bar, which it would otherwise sit under once scrolled.
       render={
         <Button
-          className="absolute top-[calc(var(--sheet-bar-top)+0.25rem)] right-4 z-20"
+          className="absolute top-[calc(var(--sheet-bar-top)+1.25rem)] right-4 z-20 -translate-y-1/2"
           intent="ghost"
           size="icon-sm"
         />
@@ -514,5 +514,37 @@ export function SheetCloseButton(props: SheetCloseButtonProps) {
     >
       <XIcon />
     </BaseDrawer.Close>
+  );
+}
+
+export interface SheetTopProps {
+  title: ReactNode;
+  /** For a screen reached from another in the same sheet. The label names where it goes. */
+  back?: { readonly label: string; readonly onClick: () => void };
+}
+
+/**
+ * A sheet's title and close button. The title is large, as in `SheetHeader`, or with `back`, small
+ * and beside a back button, as in `SheetBar`. It must be the sheet's first child.
+ */
+export function SheetTop({ title, back }: SheetTopProps) {
+  return (
+    <>
+      {back ? (
+        <SheetBar title={title}>
+          <Button
+            intent="ghost"
+            size="icon-sm"
+            aria-label={back.label}
+            onClick={back.onClick}
+          >
+            <CaretLeftIcon />
+          </Button>
+        </SheetBar>
+      ) : (
+        <SheetHeader title={title} />
+      )}
+      <SheetCloseButton />
+    </>
   );
 }

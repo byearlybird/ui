@@ -3,18 +3,17 @@ import {
   Sheet,
   SheetCloseButton,
   SheetDescription,
-  SheetBar,
   SheetFooter,
   SheetHeader,
   SheetPopup,
   SheetTitle,
+  SheetTop,
   SheetTrigger,
   Input,
   Slider,
   SliderScale,
   Switch,
 } from "@byearlybird/ui";
-import { CaretLeftIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 
 export function Auto() {
@@ -177,24 +176,39 @@ export function WithFooter() {
   );
 }
 
-export function WithBar() {
+export function WithScreens() {
+  const [editing, setEditing] = useState(false);
+
   return (
-    <Sheet side="bottom">
+    <Sheet>
       <SheetTrigger render={<Button intent="secondary" />}>
-        With bar
+        With screens
       </SheetTrigger>
-      <SheetPopup size="large">
-        <SheetBar title="Edit habit">
-          <Button intent="ghost" size="icon-sm" aria-label="Back to habits">
-            <CaretLeftIcon />
-          </Button>
-        </SheetBar>
-        {Array.from({ length: 30 }, (_, index) => (
-          <label key={index} className="flex shrink-0 items-center gap-2">
-            <Switch />
-            Reminder {index + 1}
-          </label>
-        ))}
+      <SheetPopup size="tall">
+        {editing ? (
+          <>
+            <SheetTop
+              title="Edit habit"
+              back={{
+                label: "Back to habits",
+                onClick: () => setEditing(false),
+              }}
+            />
+            {Array.from({ length: 30 }, (_, index) => (
+              <label key={index} className="flex shrink-0 items-center gap-2">
+                <Switch />
+                Reminder {index + 1}
+              </label>
+            ))}
+          </>
+        ) : (
+          <>
+            <SheetTop title="Habits" />
+            <Button intent="secondary" onClick={() => setEditing(true)}>
+              Edit habit
+            </Button>
+          </>
+        )}
       </SheetPopup>
     </Sheet>
   );

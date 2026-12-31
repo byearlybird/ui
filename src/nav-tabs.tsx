@@ -24,7 +24,7 @@ const navTabsVariants = cva(
 
 const navTabsItemVariants = cva(
   // The outline is inset, as the row clips anything outside it.
-  "relative flex h-10 shrink-0 items-center gap-2 text-control whitespace-nowrap text-text-muted no-underline transition-colors duration-150 hover:not-aria-current:text-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none [&>svg]:size-4",
+  "relative flex h-10 pointer-coarse:h-11 shrink-0 items-center gap-2 text-control whitespace-nowrap text-text-muted no-underline transition-colors duration-150 hover:not-aria-current:text-text focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none [&>svg]:size-4",
   {
     variants: {
       variant: {

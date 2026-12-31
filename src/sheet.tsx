@@ -519,13 +519,13 @@ export function SheetCloseButton(props: SheetCloseButtonProps) {
 
 export interface SheetTopProps {
   title: ReactNode;
-  /** For a screen reached from another in the same sheet. The label names where it goes. */
+  /** For a screen reached from another in the same sheet. */
   back?: { readonly label: string; readonly onClick: () => void };
 }
 
 /**
- * A sheet's title and close button. The title is large, as in `SheetHeader`, or with `back`, small
- * and beside a back button, as in `SheetBar`. It must be the sheet's first child.
+ * A `SheetHeader`, or with `back` a `SheetBar`, and a close button. It must be the sheet's first
+ * child.
  */
 export function SheetTop({ title, back }: SheetTopProps) {
   return (

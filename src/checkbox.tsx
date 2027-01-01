@@ -1,6 +1,7 @@
-import { CheckIcon, MinusIcon } from "lucide-react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { cx } from "class-variance-authority";
+
+import { CheckIcon, MinusIcon } from "./icons";
 
 export interface CheckboxProps extends Omit<
   BaseCheckbox.Root.Props,

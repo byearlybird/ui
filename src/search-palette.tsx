@@ -1,10 +1,10 @@
-import { SearchIcon } from "lucide-react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useCallback, useRef } from "react";
 import type { ReactNode } from "react";
 
 import { DialogBackdrop } from "./dialog";
+import { SearchIcon } from "./icons";
 import { optionVariants } from "./popup";
 
 export interface SearchPaletteProps<Item> {
@@ -80,10 +80,7 @@ export function SearchPalette<Item>({
             onValueChange={onSearchChange}
           >
             <div className="flex shrink-0 items-center gap-3 border-b border-border px-4">
-              <SearchIcon
-                aria-hidden="true"
-                className="size-5 shrink-0 text-text-muted"
-              />
+              <SearchIcon className="size-5 shrink-0 text-text-muted" />
               <Autocomplete.Input
                 ref={focusInput}
                 aria-label={label}

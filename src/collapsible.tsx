@@ -1,6 +1,7 @@
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
-import { ChevronRightIcon } from "lucide-react";
 import { cx } from "class-variance-authority";
+
+import { ChevronRightIcon } from "./icons";
 
 export const Collapsible = BaseCollapsible.Root;
 
@@ -26,10 +27,7 @@ export function CollapsibleTrigger({
       )}
     >
       {children}
-      <ChevronRightIcon
-        aria-hidden="true"
-        className="size-3 stroke-2 transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none"
-      />
+      <ChevronRightIcon className="size-3 stroke-2 transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none" />
     </BaseCollapsible.Trigger>
   );
 }

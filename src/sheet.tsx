@@ -1,4 +1,3 @@
-import { ChevronLeftIcon, XIcon } from "lucide-react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { cva, cx } from "class-variance-authority";
 import {
@@ -12,6 +11,7 @@ import {
 import type { ReactNode, RefObject } from "react";
 
 import { Button } from "./button";
+import { ChevronLeftIcon, XIcon } from "./icons";
 import { useIsDesktop } from "./use-is-desktop";
 
 /** `auto` comes up from the bottom on a phone and in from the right on a wide screen. */

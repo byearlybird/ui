@@ -1,9 +1,9 @@
-import { XIcon } from "lucide-react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { cx } from "class-variance-authority";
 import type { ReactNode } from "react";
 
 import { Button } from "./button";
+import { XIcon } from "./icons";
 
 export const Dialog = BaseDialog.Root;
 export const DialogTrigger = BaseDialog.Trigger;

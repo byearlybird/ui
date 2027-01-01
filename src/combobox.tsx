@@ -1,7 +1,7 @@
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cx } from "class-variance-authority";
 
+import { CheckIcon, ChevronDownIcon } from "./icons";
 import { Input, InputAction, InputGroup } from "./input";
 import { optionVariants, popupVariants } from "./popup";
 

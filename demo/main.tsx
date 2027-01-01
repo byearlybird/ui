@@ -1,4 +1,4 @@
-import { IconContext } from "@phosphor-icons/react";
+import { LucideProvider } from "lucide-react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app";
@@ -8,8 +8,8 @@ if (!root) throw new Error("Missing #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <IconContext.Provider value={{ size: 24 }}>
+    <LucideProvider strokeWidth={1.5}>
       <App />
-    </IconContext.Provider>
+    </LucideProvider>
   </StrictMode>,
 );

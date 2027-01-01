@@ -1,9 +1,4 @@
-import {
-  CopyIcon,
-  PencilSimpleIcon,
-  PushPinIcon,
-  TrashIcon,
-} from "@phosphor-icons/react";
+import { CopyIcon, PencilIcon, PinIcon, Trash2Icon } from "lucide-react";
 import {
   Button,
   Menu,
@@ -19,7 +14,7 @@ export function Default() {
       <MenuTrigger render={<Button intent="secondary" />}>Actions</MenuTrigger>
       <MenuPopup>
         <MenuItem>
-          <PencilSimpleIcon />
+          <PencilIcon />
           Rename
         </MenuItem>
         <MenuItem>
@@ -27,12 +22,12 @@ export function Default() {
           Duplicate
         </MenuItem>
         <MenuItem disabled>
-          <PushPinIcon />
+          <PinIcon />
           Pin
         </MenuItem>
         <MenuSeparator />
         <MenuItem intent="danger">
-          <TrashIcon />
+          <Trash2Icon />
           Delete
         </MenuItem>
       </MenuPopup>

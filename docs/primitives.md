@@ -11,7 +11,7 @@ import { Button, Input, InputGroup, InputIcon } from "@byearlybird/ui";
 
 <InputGroup>
   <InputIcon>
-    <MagnifyingGlassIcon />
+    <SearchIcon />
   </InputIcon>
   <Input aria-label="Search" placeholder="Search" type="search" />
 </InputGroup>;

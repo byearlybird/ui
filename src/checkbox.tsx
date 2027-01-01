@@ -1,4 +1,4 @@
-import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
+import { CheckIcon, MinusIcon } from "lucide-react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { cx } from "class-variance-authority";
 
@@ -19,8 +19,8 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
       )}
     >
       <BaseCheckbox.Indicator className="group/indicator flex data-unchecked:hidden [&>svg]:size-3.5">
-        <CheckIcon className="group-data-indeterminate/indicator:hidden" />
-        <MinusIcon className="hidden group-data-indeterminate/indicator:block" />
+        <CheckIcon className="stroke-2 group-data-indeterminate/indicator:hidden" />
+        <MinusIcon className="hidden stroke-2 group-data-indeterminate/indicator:block" />
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );

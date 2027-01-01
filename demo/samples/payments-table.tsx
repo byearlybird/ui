@@ -1,4 +1,4 @@
-import { DotsThreeIcon } from "@phosphor-icons/react";
+import { EllipsisIcon } from "lucide-react";
 import {
   Button,
   Checkbox,
@@ -77,7 +77,7 @@ export function PaymentsTable() {
                       />
                     }
                   >
-                    <DotsThreeIcon />
+                    <EllipsisIcon />
                   </MenuTrigger>
                   <MenuPopup>
                     <MenuItem>View receipt</MenuItem>

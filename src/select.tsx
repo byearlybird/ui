@@ -1,7 +1,7 @@
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { cx } from "class-variance-authority";
 
+import { CheckIcon, ChevronDownIcon } from "./icons";
 import { optionVariants, popupVariants } from "./popup";
 
 export const Select = BaseSelect.Root;

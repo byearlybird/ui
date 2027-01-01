@@ -1,5 +1,5 @@
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
-import { CaretRightIcon } from "@phosphor-icons/react";
+import { ChevronRightIcon } from "lucide-react";
 import { cx } from "class-variance-authority";
 
 export const Collapsible = BaseCollapsible.Root;
@@ -26,10 +26,9 @@ export function CollapsibleTrigger({
       )}
     >
       {children}
-      <CaretRightIcon
+      <ChevronRightIcon
         aria-hidden="true"
-        weight="bold"
-        className="size-3 transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none"
+        className="size-3 stroke-2 transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none"
       />
     </BaseCollapsible.Trigger>
   );

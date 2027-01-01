@@ -1,4 +1,4 @@
-import { CheckCircleIcon } from "@phosphor-icons/react";
+import { CircleCheckIcon } from "lucide-react";
 import {
   ListRow,
   ListRowContent,
@@ -25,11 +25,7 @@ export function Default() {
       <li>
         <ListRow href="#lower" aria-current="page">
           <ListRowLeading>
-            <CheckCircleIcon
-              weight="fill"
-              className="text-accent"
-              aria-label="Complete"
-            />
+            <CircleCheckIcon className="text-accent" aria-label="Complete" />
           </ListRowLeading>
           <ListRowContent>
             <ListRowTitle>Lower body</ListRowTitle>

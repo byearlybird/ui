@@ -1,16 +1,12 @@
-import {
-  ClockCounterClockwiseIcon,
-  GearIcon,
-  BarbellIcon,
-} from "@phosphor-icons/react";
+import { HistoryIcon, SettingsIcon, DumbbellIcon } from "lucide-react";
 import { SidebarNav, SidebarNavGroup, SidebarNavItem } from "@byearlybird/ui";
 import { useState } from "react";
 
 const views = [
-  { id: "workouts", label: "Workouts", icon: <BarbellIcon /> },
-  { id: "history", label: "History", icon: <ClockCounterClockwiseIcon /> },
+  { id: "workouts", label: "Workouts", icon: <DumbbellIcon /> },
+  { id: "history", label: "History", icon: <HistoryIcon /> },
 ];
-const settings = { id: "settings", label: "Settings", icon: <GearIcon /> };
+const settings = { id: "settings", label: "Settings", icon: <SettingsIcon /> };
 
 export function Default() {
   const [activeId, setActiveId] = useState("workouts");

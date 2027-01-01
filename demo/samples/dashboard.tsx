@@ -1,4 +1,4 @@
-import { DownloadSimpleIcon } from "@phosphor-icons/react";
+import { DownloadIcon } from "lucide-react";
 import {
   Button,
   Card,
@@ -77,7 +77,7 @@ export function Dashboard() {
           <SegmentedControlItem value="month">Month</SegmentedControlItem>
         </SegmentedControl>
         <Button intent="secondary" size="sm">
-          <DownloadSimpleIcon />
+          <DownloadIcon />
           Export
         </Button>
       </div>

@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { SearchIcon } from "lucide-react";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { useCallback, useRef } from "react";
@@ -80,7 +80,7 @@ export function SearchPalette<Item>({
             onValueChange={onSearchChange}
           >
             <div className="flex shrink-0 items-center gap-3 border-b border-border px-4">
-              <MagnifyingGlassIcon
+              <SearchIcon
                 aria-hidden="true"
                 className="size-5 shrink-0 text-text-muted"
               />

@@ -1,8 +1,9 @@
-import type { Icon } from "@phosphor-icons/react";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
 
 export interface EmptyStateProps {
-  icon: Icon;
+  icon: ComponentType<
+    Pick<SVGProps<SVGSVGElement>, "className" | "aria-hidden">
+  >;
   title: string;
   detail: ReactNode;
 }

@@ -1,4 +1,4 @@
-import { CaretLeftIcon, XIcon } from "@phosphor-icons/react";
+import { ChevronLeftIcon, XIcon } from "lucide-react";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { cva, cx } from "class-variance-authority";
 import {
@@ -538,7 +538,7 @@ export function SheetTop({ title, back }: SheetTopProps) {
             aria-label={back.label}
             onClick={back.onClick}
           >
-            <CaretLeftIcon />
+            <ChevronLeftIcon />
           </Button>
         </SheetBar>
       ) : (

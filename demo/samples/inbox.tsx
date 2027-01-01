@@ -1,9 +1,4 @@
-import {
-  ArchiveIcon,
-  MagnifyingGlassIcon,
-  PaperPlaneTiltIcon,
-  TrayIcon,
-} from "@phosphor-icons/react";
+import { ArchiveIcon, SearchIcon, SendIcon, InboxIcon } from "lucide-react";
 import {
   Button,
   EmptyState,
@@ -36,8 +31,8 @@ interface Thread {
 }
 
 const folders = [
-  { id: "inbox", label: "Inbox", icon: <TrayIcon /> },
-  { id: "sent", label: "Sent", icon: <PaperPlaneTiltIcon /> },
+  { id: "inbox", label: "Inbox", icon: <InboxIcon /> },
+  { id: "sent", label: "Sent", icon: <SendIcon /> },
   { id: "archive", label: "Archive", icon: <ArchiveIcon /> },
 ] as const;
 
@@ -134,7 +129,7 @@ export function Inbox() {
         <div className="flex shrink-0 flex-col gap-3 border-b border-border p-3 @2xl:w-60 @2xl:overflow-y-auto @2xl:border-e @2xl:border-b-0 @5xl:w-80">
           <InputGroup>
             <InputIcon>
-              <MagnifyingGlassIcon />
+              <SearchIcon />
             </InputIcon>
             <Input
               aria-label="Search by name"
@@ -206,7 +201,7 @@ export function Inbox() {
         ) : (
           <div className="flex min-h-60 flex-1 flex-col">
             <EmptyState
-              icon={TrayIcon}
+              icon={InboxIcon}
               title="No conversations"
               detail="Try another folder or search."
             />

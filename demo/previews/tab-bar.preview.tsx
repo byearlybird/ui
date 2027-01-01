@@ -1,15 +1,11 @@
-import {
-  ClockCounterClockwiseIcon,
-  GearIcon,
-  BarbellIcon,
-} from "@phosphor-icons/react";
+import { HistoryIcon, SettingsIcon, DumbbellIcon } from "lucide-react";
 import { TabBar, TabBarItem } from "@byearlybird/ui";
 import { useState } from "react";
 
 const tabs = [
-  { id: "workouts", label: "Workouts", icon: <BarbellIcon /> },
-  { id: "history", label: "History", icon: <ClockCounterClockwiseIcon /> },
-  { id: "settings", label: "Settings", icon: <GearIcon /> },
+  { id: "workouts", label: "Workouts", icon: <DumbbellIcon /> },
+  { id: "history", label: "History", icon: <HistoryIcon /> },
+  { id: "settings", label: "Settings", icon: <SettingsIcon /> },
 ];
 
 export function Default() {

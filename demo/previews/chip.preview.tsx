@@ -1,17 +1,17 @@
-import { BowlFoodIcon, LeafIcon } from "@phosphor-icons/react";
+import { SoupIcon, LeafIcon } from "lucide-react";
 import { Chip } from "@byearlybird/ui";
 
 export function Tones() {
   return (
     <div className="flex gap-2">
       <Chip tone="success" title="Fullness">
-        <BowlFoodIcon />7
+        <SoupIcon />7
       </Chip>
       <Chip tone="info" title="Fullness">
-        <BowlFoodIcon />4
+        <SoupIcon />4
       </Chip>
       <Chip tone="danger" title="Fullness">
-        <BowlFoodIcon />9
+        <SoupIcon />9
       </Chip>
       <Chip title="Health">
         <LeafIcon />3

@@ -1,4 +1,4 @@
-import { ArrowUpIcon } from "@phosphor-icons/react";
+import { ArrowUpIcon } from "lucide-react";
 import { Input, InputAction, InputGroup } from "@byearlybird/ui";
 import { cx } from "class-variance-authority";
 import { useState } from "react";

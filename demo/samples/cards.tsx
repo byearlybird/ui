@@ -1,9 +1,4 @@
-import {
-  GithubLogoIcon,
-  GoogleLogoIcon,
-  MinusIcon,
-  PlusIcon,
-} from "@phosphor-icons/react";
+import { MinusIcon, PlusIcon } from "lucide-react";
 import {
   Button,
   Card,
@@ -175,11 +170,9 @@ function CreateAccountCard() {
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3">
           <Button intent="secondary" size="sm">
-            <GithubLogoIcon />
             GitHub
           </Button>
           <Button intent="secondary" size="sm">
-            <GoogleLogoIcon />
             Google
           </Button>
         </div>

@@ -1,21 +1,21 @@
 import {
   TextAlignCenterIcon,
-  TextAlignRightIcon,
-  TextAlignLeftIcon,
-} from "@phosphor-icons/react";
+  TextAlignEndIcon,
+  TextAlignStartIcon,
+} from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@byearlybird/ui";
 
 export function Single() {
   return (
     <ToggleGroup aria-label="Alignment" defaultValue={["left"]}>
       <ToggleGroupItem aria-label="Left" value="left">
-        <TextAlignLeftIcon />
+        <TextAlignStartIcon />
       </ToggleGroupItem>
       <ToggleGroupItem aria-label="Center" value="center">
         <TextAlignCenterIcon />
       </ToggleGroupItem>
       <ToggleGroupItem aria-label="Right" disabled value="right">
-        <TextAlignRightIcon />
+        <TextAlignEndIcon />
       </ToggleGroupItem>
     </ToggleGroup>
   );

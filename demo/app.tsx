@@ -1,4 +1,4 @@
-import { ListIcon, PaletteIcon } from "@phosphor-icons/react";
+import { MenuIcon, PaletteIcon } from "lucide-react";
 import {
   Button,
   Sheet,
@@ -144,7 +144,7 @@ export function App() {
           <SheetTrigger
             render={<Button aria-label="Pages" intent="ghost" size="icon" />}
           >
-            <ListIcon />
+            <MenuIcon />
           </SheetTrigger>
           <SheetPopup>
             <SheetTitle>Pages</SheetTitle>

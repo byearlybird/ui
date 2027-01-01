@@ -1,4 +1,4 @@
-import { ArrowRightIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Button, ButtonLink } from "@byearlybird/ui";
 
 export function Intents() {
@@ -45,7 +45,7 @@ export function WithIcons() {
         New entry
       </Button>
       <Button intent="outline-danger">
-        <TrashIcon />
+        <Trash2Icon />
         Delete
       </Button>
     </div>
